@@ -141,6 +141,13 @@ try {
               </a>
             <?php endif; ?>
           </div>
+        <?php else: ?>
+          <div class="space-y-3">
+            <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
+              <span><?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?></span>
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
+            </div>
+          </div>
         <?php endif; ?>
       </section>
     </div>
