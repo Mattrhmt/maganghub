@@ -88,10 +88,9 @@ $formState = getFormScheduleState($settings);
           <?php if ($hasStage1Pdf): ?>
             <a
               href="preview.php"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+              class="flex w-full items-center justify-center rounded-full bg-[#1D63B8] px-5 py-3.5 text-center text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Buka</span>
             </a>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
@@ -104,10 +103,9 @@ $formState = getFormScheduleState($settings);
             <button
               type="button"
               onclick="openSubmitModal()"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+              class="flex w-full items-center justify-center rounded-full bg-[#1D63B8] px-5 py-3.5 text-center text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white"><?= e($formState['badge']) ?></span>
             </button>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
@@ -138,10 +136,9 @@ $formState = getFormScheduleState($settings);
               href="dokumen/<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+              class="flex w-full items-center justify-center rounded-full bg-[#1D63B8] px-5 py-3.5 text-center text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span><?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
             </a>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
@@ -155,10 +152,9 @@ $formState = getFormScheduleState($settings);
               href="<?= e($settings['zoom_url']) ?>"
               target="_blank"
               rel="noopener noreferrer"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+              class="flex w-full items-center justify-center rounded-full bg-[#1D63B8] px-5 py-3.5 text-center text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span><?= e($settings['btn_zoom'] ?? 'Zoom Wawancara') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Masuk</span>
             </a>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
