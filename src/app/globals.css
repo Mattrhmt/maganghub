@@ -1,16 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --bps-navy-deep: #07172e;
-  --bps-navy-mid: #0d2547;
-  --bps-blue-accent: #1d63b8;
-  --bps-green-accent: #7ec242;
-  --bps-orange-accent: #f28c28;
+  --bps-blue: #1d63b8;
+  --bps-green: #7ec242;
+  --bps-orange: #f28c28;
 }
 
 body {
   font-family: var(--font-plus-jakarta), system-ui, -apple-system, sans-serif;
-  background-color: var(--bps-navy-deep);
-  color: #f8fafc;
+  background-color: #f8fafc;
+  color: #0f172a;
   -webkit-font-smoothing: antialiased;
 }

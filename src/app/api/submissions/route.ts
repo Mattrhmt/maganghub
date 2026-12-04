@@ -34,9 +34,9 @@ export async function POST(request: Request) {
     const portfolioLink = String(formData.get("portfolio_link") || "").trim();
     const file = formData.get("file");
 
-    if (!fullName || !nikOrRegNo || !whatsapp || !universityMajor) {
+    if (!fullName || !whatsapp) {
       return NextResponse.json(
-        { error: "Semua kolom wajib (Nama, NIK/No. Reg, WhatsApp, Kampus & Jurusan) harus diisi." },
+        { error: "Nama Lengkap dan Nomor HP / WhatsApp wajib diisi." },
         { status: 400 }
       );
     }

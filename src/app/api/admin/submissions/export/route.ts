@@ -32,13 +32,9 @@ export async function GET(request: Request) {
     const headers = [
       "No. Bukti",
       "Tanggal Kirim",
-      "Formasi",
       "Nama Lengkap",
-      "NIK / No. Registrasi",
-      "WhatsApp",
-      "Kampus & Jurusan",
+      "Nomor HP / WhatsApp",
       "File PDF",
-      "Link Portofolio",
     ];
 
     const lines = [
@@ -47,13 +43,9 @@ export async function GET(request: Request) {
         [
           s.receipt_code,
           new Date(s.created_at).toLocaleString("id-ID", { timeZone: "Asia/Makassar" }),
-          s.position_name,
           s.full_name,
-          s.nik_or_reg_no,
           s.whatsapp,
-          s.university_major,
           s.original_filename || s.file_path || "-",
-          s.portfolio_link || "-",
         ]
           .map(csvEscape)
           .join(",")

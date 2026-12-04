@@ -140,17 +140,17 @@ export default function AdminDashboard({
     id: 1,
     name: "Asistensi Publisitas dan Kehumasan",
     quota: 1,
-    notes: "Ramah Disabilitas",
+    notes: null,
     sort_order: 1,
   };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100">
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       {/* Top Bar */}
-      <header className="border-b border-white/10 bg-[#07172E]">
+      <header className="border-b border-slate-200 bg-white shadow-xs">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-4 px-4 py-4">
           <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-full bg-white p-1.5">
+            <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white p-1.5">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src="/Logo_BPS.png"
@@ -159,10 +159,10 @@ export default function AdminDashboard({
               />
             </div>
             <div>
-              <h1 className="text-base font-bold text-white">
+              <h1 className="text-base font-bold text-slate-900">
                 Dashboard Panitia — MagangHub BPS Barru
               </h1>
-              <p className="text-xs text-sky-200/75">Login sebagai: {adminUsername}</p>
+              <p className="text-xs text-slate-500">Login sebagai: {adminUsername}</p>
             </div>
           </div>
 
@@ -170,7 +170,7 @@ export default function AdminDashboard({
             <Link
               href="/"
               target="_blank"
-              className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-xs font-semibold text-white transition hover:bg-white/20"
+              className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-100"
             >
               <ExternalLink className="h-3.5 w-3.5" />
               Lihat Portal Publik
@@ -178,7 +178,7 @@ export default function AdminDashboard({
             <button
               type="button"
               onClick={handleLogout}
-              className="inline-flex items-center gap-1.5 rounded-full border border-rose-400/30 bg-rose-500/15 px-4 py-2 text-xs font-semibold text-rose-200 transition hover:bg-rose-500/25"
+              className="inline-flex items-center gap-1.5 rounded-full border border-rose-200 bg-rose-50 px-4 py-2 text-xs font-semibold text-rose-700 transition hover:bg-rose-100"
             >
               <LogOut className="h-3.5 w-3.5" />
               Keluar
@@ -189,14 +189,14 @@ export default function AdminDashboard({
 
       <main className="mx-auto max-w-6xl px-4 py-6">
         {/* Tabs */}
-        <div className="mb-6 flex gap-2 border-b border-white/10 pb-3">
+        <div className="mb-6 flex gap-2 border-b border-slate-200 pb-3">
           <button
             type="button"
             onClick={() => setActiveTab("submissions")}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
               activeTab === "submissions"
-                ? "bg-white text-slate-900 shadow"
-                : "bg-white/5 text-slate-300 hover:bg-white/10"
+                ? "bg-[#1D63B8] text-white shadow-sm"
+                : "bg-white text-slate-600 hover:bg-slate-100"
             }`}
           >
             <Users className="h-4 w-4" />
@@ -207,8 +207,8 @@ export default function AdminDashboard({
             onClick={() => setActiveTab("cms")}
             className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition ${
               activeTab === "cms"
-                ? "bg-white text-slate-900 shadow"
-                : "bg-white/5 text-slate-300 hover:bg-white/10"
+                ? "bg-[#1D63B8] text-white shadow-sm"
+                : "bg-white text-slate-600 hover:bg-slate-100"
             }`}
           >
             <Settings className="h-4 w-4" />
@@ -220,31 +220,26 @@ export default function AdminDashboard({
         {activeTab === "submissions" && (
           <div className="space-y-5">
             {/* Ringkasan Formasi */}
-            <div className="rounded-2xl border border-white/10 bg-slate-900/80 p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-xs">
               <div className="flex flex-wrap items-center justify-between gap-4">
                 <div>
-                  <p className="text-xs font-medium uppercase tracking-wider text-sky-300">
+                  <p className="text-xs font-semibold uppercase tracking-wider text-[#1D63B8]">
                     Formasi Aktif
                   </p>
-                  <h2 className="mt-1 text-lg font-bold text-white">
+                  <h2 className="mt-1 text-lg font-bold text-slate-900">
                     {primaryPosition.name}
-                    {primaryPosition.notes ? (
-                      <span className="ml-2 rounded-full bg-emerald-500/20 px-2.5 py-0.5 text-xs font-semibold text-emerald-300">
-                        {primaryPosition.notes}
-                      </span>
-                    ) : null}
                   </h2>
                 </div>
                 <div className="flex items-baseline gap-6">
                   <div>
-                    <p className="text-xs text-slate-400">Total Pelamar</p>
-                    <p className="text-3xl font-extrabold text-white">
+                    <p className="text-xs text-slate-500">Total Pelamar</p>
+                    <p className="text-3xl font-extrabold text-slate-900">
                       {initialSubmissions.length}
                     </p>
                   </div>
                   <div>
-                    <p className="text-xs text-slate-400">Kuota</p>
-                    <p className="text-3xl font-extrabold text-sky-300">
+                    <p className="text-xs text-slate-500">Kuota</p>
+                    <p className="text-3xl font-extrabold text-[#1D63B8]">
                       {primaryPosition.quota}
                     </p>
                   </div>
@@ -253,7 +248,7 @@ export default function AdminDashboard({
             </div>
 
             {/* Filter & Export Bar */}
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-white/10 bg-slate-900/80 p-4">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-xs">
               <div className="flex flex-wrap items-center gap-2.5">
                 <div className="relative">
                   <Search className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
@@ -266,8 +261,8 @@ export default function AdminDashboard({
                         void fetchSubmissions(searchQuery);
                       }
                     }}
-                    placeholder="Cari nama, NIK, kampus, kode..."
-                    className="w-64 rounded-xl border border-white/15 bg-slate-800 py-2 pl-9 pr-3 text-sm text-white placeholder-slate-500 outline-none focus:border-sky-400"
+                    placeholder="Cari nama atau kode bukti..."
+                    className="w-64 rounded-xl border border-slate-300 bg-white py-2 pl-9 pr-3 text-sm text-slate-900 placeholder-slate-400 outline-none focus:border-[#1D63B8]"
                   />
                 </div>
 
@@ -275,7 +270,7 @@ export default function AdminDashboard({
                   type="button"
                   onClick={() => void fetchSubmissions(searchQuery)}
                   disabled={loadingSubs}
-                  className="inline-flex items-center gap-1.5 rounded-xl bg-sky-600 px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-sky-500 disabled:opacity-60"
+                  className="inline-flex items-center gap-1.5 rounded-xl bg-[#1D63B8] px-3.5 py-2 text-sm font-semibold text-white transition hover:bg-[#17529b] disabled:opacity-60"
                 >
                   <RefreshCw className={`h-4 w-4 ${loadingSubs ? "animate-spin" : ""}`} />
                   Muat
@@ -284,7 +279,7 @@ export default function AdminDashboard({
 
               <a
                 href={exportUrl}
-                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500"
+                className="inline-flex items-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700"
               >
                 <Download className="h-4 w-4" />
                 Export CSV / Excel
@@ -292,76 +287,55 @@ export default function AdminDashboard({
             </div>
 
             {/* Tabel Pelamar */}
-            <div className="overflow-x-auto rounded-2xl border border-white/10 bg-slate-900/80">
-              <table className="w-full min-w-[820px] text-left text-sm">
-                <thead className="border-b border-white/10 bg-slate-900 text-xs uppercase text-slate-400">
+            <div className="overflow-x-auto rounded-2xl border border-slate-200 bg-white shadow-xs">
+              <table className="w-full min-w-[640px] text-left text-sm">
+                <thead className="border-b border-slate-200 bg-slate-50 text-xs uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-3.5">No. Bukti &amp; Waktu</th>
-                    <th className="px-4 py-3.5">Pelamar</th>
-                    <th className="px-4 py-3.5">Formasi</th>
-                    <th className="px-4 py-3.5">Kampus &amp; Jurusan</th>
-                    <th className="px-4 py-3.5">Berkas &amp; Portofolio</th>
+                    <th className="px-4 py-3.5">Nama Lengkap</th>
+                    <th className="px-4 py-3.5">Nomor HP / WA</th>
+                    <th className="px-4 py-3.5">File PDF</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-white/10">
+                <tbody className="divide-y divide-slate-200">
                   {submissions.length === 0 ? (
                     <tr>
-                      <td colSpan={5} className="px-4 py-10 text-center text-slate-400">
-                        Belum ada data pelamar yang sesuai filter.
+                      <td colSpan={4} className="px-4 py-10 text-center text-slate-400">
+                        Belum ada data pelamar yang masuk.
                       </td>
                     </tr>
                   ) : (
                     submissions.map((sub) => (
-                      <tr key={sub.id} className="hover:bg-white/[0.03]">
+                      <tr key={sub.id} className="hover:bg-slate-50">
                         <td className="px-4 py-3.5 align-top">
-                          <span className="font-mono text-xs font-bold text-sky-300">
+                          <span className="font-mono text-xs font-bold text-[#1D63B8]">
                             {sub.receipt_code}
                           </span>
-                          <p className="mt-1 text-xs text-slate-400">
+                          <p className="mt-1 text-xs text-slate-500">
                             {new Date(sub.created_at).toLocaleString("id-ID", {
                               dateStyle: "medium",
                               timeStyle: "short",
                             })}
                           </p>
                         </td>
-                        <td className="px-4 py-3.5 align-top">
-                          <p className="font-semibold text-white">{sub.full_name}</p>
-                          <p className="text-xs text-slate-400">NIK/Reg: {sub.nik_or_reg_no}</p>
-                          <p className="text-xs text-emerald-300">WA: {sub.whatsapp}</p>
+                        <td className="px-4 py-3.5 align-top font-semibold text-slate-900">
+                          {sub.full_name}
+                        </td>
+                        <td className="px-4 py-3.5 align-top text-slate-700">
+                          {sub.whatsapp}
                         </td>
                         <td className="px-4 py-3.5 align-top">
-                          <span className="inline-block rounded-full bg-white/10 px-2.5 py-1 text-xs font-medium text-sky-100">
-                            {sub.position_name}
-                          </span>
-                        </td>
-                        <td className="px-4 py-3.5 align-top text-slate-200">
-                          {sub.university_major}
-                        </td>
-                        <td className="px-4 py-3.5 align-top">
-                          <div className="flex flex-col gap-1.5">
-                            {sub.file_path && (
-                              <a
-                                href={`/api/admin/files/${encodeURIComponent(sub.file_path)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-sky-500/20 px-2.5 py-1 text-xs font-semibold text-sky-300 transition hover:bg-sky-500/30"
-                              >
-                                <FileText className="h-3.5 w-3.5" />
-                                Lihat / Unduh PDF
-                              </a>
-                            )}
-                            {sub.portfolio_link && (
-                              <a
-                                href={sub.portfolio_link}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-white/10 px-2.5 py-1 text-xs font-semibold text-slate-200 transition hover:bg-white/20"
-                              >
-                                <ExternalLink className="h-3.5 w-3.5" />
-                                Link Portofolio
-                              </a>
-                            )}
-                          </div>
+                          {sub.file_path && (
+                            <a
+                              href={`/api/admin/files/${encodeURIComponent(sub.file_path)}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex w-fit items-center gap-1.5 rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-semibold text-[#1D63B8] transition hover:bg-sky-100"
+                            >
+                              <FileText className="h-3.5 w-3.5" />
+                              Lihat / Unduh PDF
+                            </a>
+                          )}
                         </td>
                       </tr>
                     ))
@@ -376,14 +350,14 @@ export default function AdminDashboard({
         {activeTab === "cms" && (
           <form
             onSubmit={handleSaveSettings}
-            className="space-y-6 rounded-2xl border border-white/10 bg-slate-900/80 p-6"
+            className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-xs"
           >
             {settingsMsg && (
               <div
-                className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm ${
+                className={`flex items-center gap-2 rounded-xl border px-4 py-3 text-sm font-medium ${
                   settingsMsg.type === "ok"
-                    ? "border-emerald-500/40 bg-emerald-500/15 text-emerald-200"
-                    : "border-rose-500/40 bg-rose-500/15 text-rose-200"
+                    ? "border-emerald-200 bg-emerald-50 text-emerald-800"
+                    : "border-rose-200 bg-rose-50 text-rose-700"
                 }`}
               >
                 {settingsMsg.type === "ok" && <CheckCircle2 className="h-4 w-4" />}
@@ -393,7 +367,7 @@ export default function AdminDashboard({
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-300">
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
                   Judul Utama Header
                 </label>
                 <input
@@ -403,11 +377,11 @@ export default function AdminDashboard({
                   onChange={(e) =>
                     setSettings({ ...settings, header_title: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]"
                 />
               </div>
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-300">
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
                   Subjudul / Keterangan Periode
                 </label>
                 <input
@@ -416,32 +390,32 @@ export default function AdminDashboard({
                   onChange={(e) =>
                     setSettings({ ...settings, header_subtitle: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]"
                 />
               </div>
             </div>
 
             {/* Tahap 1 */}
-            <div className="space-y-4 rounded-2xl border border-white/10 bg-slate-950/50 p-4">
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-sky-300">
+                <h2 className="text-sm font-bold text-[#1D63B8]">
                   Tahap 1 — Seleksi Portofolio &amp; Berkas
                 </h2>
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-200">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={settings.is_form_open}
                     onChange={(e) =>
                       setSettings({ ...settings, is_form_open: e.target.checked })
                     }
-                    className="h-4 w-4 accent-emerald-500"
+                    className="h-4 w-4 accent-[#1D63B8]"
                   />
                   Aktifkan Tombol Formulir Submit
                 </label>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-300">
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
                   Label Jadwal Tahap 1
                 </label>
                 <input
@@ -451,16 +425,16 @@ export default function AdminDashboard({
                   onChange={(e) =>
                     setSettings({ ...settings, stage1_label: e.target.value })
                   }
-                  className="w-full rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                  className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]"
                 />
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-300">
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
                   Draf PDF Ketentuan Seleksi Portofolio &amp; Berkas (Maks. 10 MB)
                 </label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-sky-400/50 bg-sky-500/10 px-4 py-2.5 text-xs font-semibold text-sky-200 transition hover:bg-sky-500/20">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-[#1D63B8]/50 bg-sky-50 px-4 py-2.5 text-xs font-semibold text-[#1D63B8] transition hover:bg-sky-100">
                     {uploadingDoc === "stage1" ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -487,32 +461,32 @@ export default function AdminDashboard({
                       href={`/api/docs/${encodeURIComponent(settings.stage1_rules_pdf)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       Lihat PDF Aktif ({settings.stage1_rules_pdf})
                     </a>
                   ) : (
-                    <span className="text-xs text-slate-400">Belum ada PDF diunggah.</span>
+                    <span className="text-xs text-slate-500">Belum ada PDF diunggah.</span>
                   )}
                 </div>
               </div>
             </div>
 
             {/* Tahap 2 */}
-            <div className="space-y-4 rounded-2xl border border-white/10 bg-slate-950/50 p-4">
+            <div className="space-y-4 rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
               <div className="flex flex-wrap items-center justify-between gap-2">
-                <h2 className="text-sm font-bold text-amber-300">
+                <h2 className="text-sm font-bold text-amber-600">
                   Tahap 2 — Seleksi Wawancara
                 </h2>
-                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-200">
+                <label className="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
                   <input
                     type="checkbox"
                     checked={settings.is_zoom_active}
                     onChange={(e) =>
                       setSettings({ ...settings, is_zoom_active: e.target.checked })
                     }
-                    className="h-4 w-4 accent-emerald-500"
+                    className="h-4 w-4 accent-[#1D63B8]"
                   />
                   Aktifkan Tombol Zoom Wawancara
                 </label>
@@ -520,7 +494,7 @@ export default function AdminDashboard({
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-300">
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
                     Label Jadwal Wawancara
                   </label>
                   <input
@@ -530,11 +504,11 @@ export default function AdminDashboard({
                     onChange={(e) =>
                       setSettings({ ...settings, stage2_label: e.target.value })
                     }
-                    className="w-full rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]"
                   />
                 </div>
                 <div>
-                  <label className="mb-1 block text-xs font-semibold text-slate-300">
+                  <label className="mb-1 block text-xs font-semibold text-slate-700">
                     URL Zoom / Google Meet Wawancara
                   </label>
                   <input
@@ -544,17 +518,17 @@ export default function AdminDashboard({
                       setSettings({ ...settings, zoom_url: e.target.value })
                     }
                     placeholder="https://zoom.us/j/..."
-                    className="w-full rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                    className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]"
                   />
                 </div>
               </div>
 
               <div>
-                <label className="mb-1 block text-xs font-semibold text-slate-300">
+                <label className="mb-1 block text-xs font-semibold text-slate-700">
                   Draf PDF Informasi Seleksi Wawancara (Maks. 10 MB)
                 </label>
                 <div className="flex flex-wrap items-center gap-3">
-                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-amber-400/50 bg-amber-500/10 px-4 py-2.5 text-xs font-semibold text-amber-200 transition hover:bg-amber-500/20">
+                  <label className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-dashed border-amber-500/60 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-700 transition hover:bg-amber-100">
                     {uploadingDoc === "stage2" ? (
                       <Loader2 className="h-4 w-4 animate-spin" />
                     ) : (
@@ -581,13 +555,13 @@ export default function AdminDashboard({
                       href={`/api/docs/${encodeURIComponent(settings.stage2_info_pdf)}`}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-semibold text-emerald-300 hover:bg-emerald-500/25"
+                      className="inline-flex items-center gap-1.5 rounded-lg bg-emerald-50 px-3 py-2 text-xs font-semibold text-emerald-700 hover:bg-emerald-100"
                     >
                       <FileText className="h-3.5 w-3.5" />
                       Lihat PDF Aktif ({settings.stage2_info_pdf})
                     </a>
                   ) : (
-                    <span className="text-xs text-slate-400">Belum ada PDF diunggah.</span>
+                    <span className="text-xs text-slate-500">Belum ada PDF diunggah.</span>
                   )}
                 </div>
               </div>
@@ -595,7 +569,7 @@ export default function AdminDashboard({
 
             {/* Footer Contact */}
             <div>
-              <label className="mb-1 block text-xs font-semibold text-slate-300">
+              <label className="mb-1 block text-xs font-semibold text-slate-700">
                 Informasi Kontak Narahubung (Footer)
               </label>
               <input
@@ -604,7 +578,7 @@ export default function AdminDashboard({
                 onChange={(e) =>
                   setSettings({ ...settings, contact_info: e.target.value })
                 }
-                className="w-full rounded-xl border border-white/15 bg-slate-800 px-3.5 py-2.5 text-sm text-white outline-none focus:border-sky-400"
+                className="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]"
               />
             </div>
 
@@ -612,7 +586,7 @@ export default function AdminDashboard({
               <button
                 type="submit"
                 disabled={savingSettings}
-                className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-slate-900 shadow-lg transition hover:bg-slate-100 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-[#1D63B8] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#17529b] disabled:opacity-60"
               >
                 {savingSettings ? (
                   <Loader2 className="h-4 w-4 animate-spin" />

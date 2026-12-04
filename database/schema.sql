@@ -49,9 +49,9 @@ CREATE TABLE IF NOT EXISTS `submissions` (
   `receipt_code` VARCHAR(32) NOT NULL UNIQUE,
   `position_id` INT NOT NULL,
   `full_name` VARCHAR(150) NOT NULL,
-  `nik_or_reg_no` VARCHAR(64) NOT NULL,
+  `nik_or_reg_no` VARCHAR(64) DEFAULT NULL,
   `whatsapp` VARCHAR(32) NOT NULL,
-  `university_major` VARCHAR(200) NOT NULL,
+  `university_major` VARCHAR(200) DEFAULT NULL,
   `file_path` VARCHAR(255) NOT NULL,
   `original_filename` VARCHAR(255) DEFAULT NULL,
   `portfolio_link` TEXT DEFAULT NULL,
@@ -100,7 +100,7 @@ ON DUPLICATE KEY UPDATE `id` = `id`;
 
 INSERT INTO `positions` (`id`, `name`, `quota`, `notes`, `sort_order`)
 VALUES
-  (1, 'Asistensi Publisitas dan Kehumasan', 1, 'Ramah Disabilitas', 1)
+  (1, 'Asistensi Publisitas dan Kehumasan', 1, NULL, 1)
 ON DUPLICATE KEY UPDATE
   `name` = VALUES(`name`),
   `quota` = VALUES(`quota`),
