@@ -241,9 +241,13 @@ $totalCount = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchColumn(
                 Upload PDF Ketentuan
               </button>
               <?php if (!empty($settings['stage1_rules_pdf'])): ?>
-                <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Lihat PDF Aktif
-                </a>
+                <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
+                  <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
+                    Lihat PDF Aktif (Tersimpan)
+                  </a>
+                <?php else: ?>
+                  <span class="text-xs font-semibold text-rose-600">File belum ada di server — silakan upload ulang</span>
+                <?php endif; ?>
               <?php else: ?>
                 <span class="text-xs text-slate-400">Belum ada PDF</span>
               <?php endif; ?>
@@ -260,9 +264,13 @@ $totalCount = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchColumn(
                 Upload PDF Wawancara
               </button>
               <?php if (!empty($settings['stage2_info_pdf'])): ?>
-                <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Lihat PDF Aktif
-                </a>
+                <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
+                  <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
+                    Lihat PDF Aktif (Tersimpan)
+                  </a>
+                <?php else: ?>
+                  <span class="text-xs font-semibold text-rose-600">File belum ada di server — silakan upload ulang</span>
+                <?php endif; ?>
               <?php else: ?>
                 <span class="text-xs text-slate-400">Belum ada PDF</span>
               <?php endif; ?>

@@ -159,7 +159,7 @@ try {
         <span>&copy; <?= date('Y') ?> BPS Kabupaten Barru</span>
         <span>&bull;</span>
         <a href="admin/index.php" class="font-medium text-slate-600 underline-offset-4 hover:text-[#1D63B8] hover:underline">
-          Login Panitia
+          Login
         </a>
       </div>
     </footer>

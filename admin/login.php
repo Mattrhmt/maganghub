@@ -40,7 +40,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
       <div class="mb-3 flex h-16 w-16 items-center justify-center rounded-full border border-slate-200 bg-white p-2.5 shadow-sm">
         <img src="../public/Logo_BPS.png" alt="Logo BPS" class="h-full w-full object-contain" />
       </div>
-      <h1 class="text-xl font-bold text-slate-900">Login Panitia BPS</h1>
+      <h1 class="text-xl font-bold text-slate-900">Login</h1>
       <p class="mt-1 text-xs text-slate-500">Dashboard Pengaturan &amp; Rekap MagangHub Kabupaten Barru</p>
     </div>
 
