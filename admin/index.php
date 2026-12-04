@@ -161,8 +161,8 @@ $settings = getPageSettings($pdo);
         <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"><?= e($flashErr) ?></div>
       <?php endif; ?>
 
-      <!-- Upload Draf PDF & Template DOC -->
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+      <!-- Upload Draf PDF -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
         <form method="POST" enctype="multipart/form-data" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <input type="hidden" name="action" value="upload_doc" />
           <input type="hidden" name="target" value="stage1" />
@@ -176,29 +176,6 @@ $settings = getPageSettings($pdo);
               <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
                 <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
                   Lihat PDF Aktif
-                </a>
-              <?php else: ?>
-                <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
-              <?php endif; ?>
-            <?php else: ?>
-              <span class="text-xs text-slate-400">Belum ada</span>
-            <?php endif; ?>
-          </div>
-        </form>
-
-        <form method="POST" enctype="multipart/form-data" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <input type="hidden" name="action" value="upload_doc" />
-          <input type="hidden" name="target" value="template" />
-          <h2 class="text-sm font-bold text-emerald-700">Template Dokumen (DOC / DOCX)</h2>
-          <input type="file" name="pdf_file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <button type="submit" class="rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">
-              Upload Template
-            </button>
-            <?php if (!empty($settings['template_doc'])): ?>
-              <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['template_doc']))): ?>
-                <a href="../doc.php?f=<?= rawurlencode((string)$settings['template_doc']) ?>" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Unduh Aktif
                 </a>
               <?php else: ?>
                 <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
@@ -281,10 +258,6 @@ $settings = getPageSettings($pdo);
             <div>
               <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol PDF Ketentuan</label>
               <input type="text" name="btn_stage1_rules" value="<?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
-            </div>
-            <div>
-              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Template DOC</label>
-              <input type="text" name="btn_template_doc" value="<?= e($settings['btn_template_doc'] ?? 'Unduh Template Dokumen') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             </div>
             <div>
               <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Formulir Submit</label>

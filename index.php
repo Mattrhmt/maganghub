@@ -91,16 +91,6 @@ try {
               </a>
             <?php endif; ?>
 
-            <?php if (!empty($settings['template_doc'])): ?>
-              <a
-                href="doc.php?f=<?= rawurlencode((string)$settings['template_doc']) ?>"
-                class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
-              >
-                <span><?= e($settings['btn_template_doc'] ?? 'Unduh Template Dokumen') ?></span>
-                <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">DOC</span>
-              </a>
-            <?php endif; ?>
-
             <?php if (!empty($settings['is_form_open']) && !empty($settings['form_url'])): ?>
               <a
                 href="<?= e($settings['form_url']) ?>"
