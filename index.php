@@ -70,9 +70,11 @@ try {
 
       <!-- Bagian 1 — Seleksi Portofolio & Berkas -->
       <section class="mt-7">
-        <p class="mb-3 text-center text-[11px] font-bold uppercase leading-relaxed tracking-wider text-slate-500 sm:text-xs">
-          <?= e($settings['stage1_label']) ?>
-        </p>
+        <?php if (trim((string)$settings['stage1_label']) !== ''): ?>
+          <p class="mb-3 text-center text-[11px] font-bold uppercase leading-relaxed tracking-wider text-slate-500 sm:text-xs">
+            <?= e($settings['stage1_label']) ?>
+          </p>
+        <?php endif; ?>
 
         <div class="space-y-3">
           <?php if (!empty($settings['stage1_rules_pdf'])): ?>
@@ -115,9 +117,11 @@ try {
 
       <!-- Bagian 2 — Seleksi Wawancara -->
       <section class="mt-7">
-        <p class="mb-3 text-center text-[11px] font-bold uppercase leading-relaxed tracking-wider text-slate-500 sm:text-xs">
-          <?= e($settings['stage2_label']) ?>
-        </p>
+        <?php if (trim((string)$settings['stage2_label']) !== ''): ?>
+          <p class="mb-3 text-center text-[11px] font-bold uppercase leading-relaxed tracking-wider text-slate-500 sm:text-xs">
+            <?= e($settings['stage2_label']) ?>
+          </p>
+        <?php endif; ?>
 
         <div class="space-y-3">
           <?php if (!empty($settings['stage2_info_pdf'])): ?>

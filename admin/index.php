@@ -23,8 +23,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $isZoomActive = !empty($_POST['is_zoom_active']) ? 1 : 0;
         $contactInfo = trim((string)($_POST['contact_info'] ?? ''));
 
-        if ($headerTitle === '' || $stage1Label === '' || $stage2Label === '') {
-            $flashErr = 'Judul utama serta label Tahap 1 & Tahap 2 wajib diisi.';
+        if ($headerTitle === '') {
+            $flashErr = 'Judul utama wajib diisi.';
         } else {
             $stmt = $pdo->prepare(
                 'UPDATE page_settings
@@ -198,12 +198,12 @@ $settings = getPageSettings($pdo);
 
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Label Jadwal Tahap 1</label>
-            <input type="text" name="stage1_label" required value="<?= e($settings['stage1_label']) ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Label Jadwal Tahap 1 (Opsional)</label>
+            <input type="text" name="stage1_label" value="<?= e($settings['stage1_label']) ?>" placeholder="Kosongkan jika tidak ingin ditampilkan" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
           </div>
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Label Jadwal Wawancara</label>
-            <input type="text" name="stage2_label" required value="<?= e($settings['stage2_label']) ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Label Jadwal Wawancara (Opsional)</label>
+            <input type="text" name="stage2_label" value="<?= e($settings['stage2_label']) ?>" placeholder="Kosongkan jika tidak ingin ditampilkan" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
           </div>
         </div>
 
