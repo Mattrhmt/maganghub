@@ -40,6 +40,7 @@ $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/stor
   <title><?= e($settings['header_title']) ?></title>
   <link rel="icon" type="image/png" href="public/Logo_BPS.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -234,6 +235,15 @@ $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/stor
   </div>
 
   <script>
+    let isUploading = false;
+
+    window.addEventListener('beforeunload', function (e) {
+      if (isUploading) {
+        e.preventDefault();
+        e.returnValue = '';
+      }
+    });
+
     function openSubmitModal() {
       document.getElementById('submitError').classList.add('hidden');
       document.getElementById('submitFormWrap').classList.remove('hidden');
@@ -244,6 +254,7 @@ $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/stor
       m.classList.add('flex');
     }
     function closeSubmitModal() {
+      if (isUploading) return;
       const m = document.getElementById('submitModal');
       m.classList.add('hidden');
       m.classList.remove('flex');
@@ -251,35 +262,54 @@ $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/stor
 
     document.getElementById('submitForm').addEventListener('submit', async function (e) {
       e.preventDefault();
+      if (isUploading) return;
       const errBox = document.getElementById('submitError');
       const btn = document.getElementById('submitBtn');
       errBox.classList.add('hidden');
 
       const fileInput = this.querySelector('input[name="file"]');
       if (!fileInput.files || !fileInput.files[0]) {
-        errBox.textContent = 'Mohon pilih file PDF terlebih dahulu.';
-        errBox.classList.remove('hidden');
+        Swal.fire({ icon: 'warning', title: 'File Belum Dipilih', text: 'Mohon pilih file PDF terlebih dahulu.', confirmButtonColor: '#1D63B8' });
         return;
       }
       if (!fileInput.files[0].name.toLowerCase().endsWith('.pdf')) {
-        errBox.textContent = 'Hanya file berformat PDF (.pdf) yang diperbolehkan.';
-        errBox.classList.remove('hidden');
+        Swal.fire({ icon: 'error', title: 'Format Tidak Valid', text: 'Hanya file berformat PDF (.pdf) yang diperbolehkan.', confirmButtonColor: '#1D63B8' });
         return;
       }
       if (fileInput.files[0].size > 20 * 1024 * 1024) {
-        errBox.textContent = 'Ukuran file PDF maksimal 20 MB.';
-        errBox.classList.remove('hidden');
+        Swal.fire({ icon: 'error', title: 'Ukuran Terlalu Besar', text: 'Ukuran file PDF maksimal 20 MB.', confirmButtonColor: '#1D63B8' });
         return;
       }
 
+      isUploading = true;
       btn.disabled = true;
       btn.textContent = 'Mengunggah Portofolio...';
+
+      Swal.fire({
+        title: 'Mengunggah Portofolio...',
+        html: 'Mohon tunggu, <b>jangan tutup halaman ini</b> sampai upload selesai sepenuhnya.',
+        allowOutsideClick: false,
+        allowEscapeKey: false,
+        allowEnterKey: false,
+        showConfirmButton: false,
+        didOpen: () => {
+          Swal.showLoading();
+        }
+      });
+
       try {
         const res = await fetch('submit.php', { method: 'POST', body: new FormData(this) });
         const data = await res.json();
+        isUploading = false;
+        Swal.close();
+
         if (!res.ok) {
-          errBox.textContent = data.error || 'Gagal mengirim berkas.';
-          errBox.classList.remove('hidden');
+          Swal.fire({
+            icon: 'error',
+            title: 'Upload Gagal',
+            text: data.error || 'Gagal mengirim berkas.',
+            confirmButtonColor: '#1D63B8'
+          });
           return;
         }
         document.getElementById('receiptName').textContent = data.full_name;
@@ -288,9 +318,16 @@ $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/stor
         document.getElementById('submitFormWrap').classList.add('hidden');
         document.getElementById('submitSuccessWrap').classList.remove('hidden');
       } catch (err) {
-        errBox.textContent = 'Gagal terhubung ke server.';
-        errBox.classList.remove('hidden');
+        isUploading = false;
+        Swal.close();
+        Swal.fire({
+          icon: 'error',
+          title: 'Koneksi Terputus',
+          text: 'Gagal terhubung ke server. Silakan coba lagi.',
+          confirmButtonColor: '#1D63B8'
+        });
       } finally {
+        isUploading = false;
         btn.disabled = false;
         btn.textContent = 'Kirim Portofolio';
       }
