@@ -78,9 +78,43 @@ function handleDocUpload(PDO $pdo, string $inputName, string $target, ?string &$
     return true;
 }
 
+function deleteFromGoogleDrive(string $webhookUrl, string $gdriveUrl): bool {
+    if ($webhookUrl === '' || $gdriveUrl === '' || !function_exists('curl_init')) {
+        return false;
+    }
+    $fileId = '';
+    if (preg_match('#/d/([a-zA-Z0-9_-]+)#', $gdriveUrl, $m)) {
+        $fileId = $m[1];
+    } elseif (preg_match('#[?&]id=([a-zA-Z0-9_-]+)#', $gdriveUrl, $m)) {
+        $fileId = $m[1];
+    }
+    if ($fileId === '') {
+        return false;
+    }
+
+    $payload = json_encode(['action' => 'delete', 'fileId' => $fileId]);
+    $ch = curl_init($webhookUrl);
+    curl_setopt_array($ch, [
+        CURLOPT_POST           => true,
+        CURLOPT_POSTFIELDS     => $payload,
+        CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_TIMEOUT        => 25,
+    ]);
+    $response = curl_exec($ch);
+    curl_close($ch);
+
+    if (!is_string($response)) {
+        return false;
+    }
+    $decoded = json_decode($response, true);
+    return is_array($decoded) && !empty($decoded['success']);
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $action = (string)($_POST['action'] ?? '');
-    $tab = 'cms';
+    $tab = ($action === 'delete_submission') ? 'submissions' : 'cms';
 
     if ($action === 'save_settings') {
         $headerTitle = trim((string)($_POST['header_title'] ?? ''));
@@ -148,6 +182,34 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $pdo->exec("UPDATE page_settings SET {$col} = NULL WHERE id = 1");
             $flashOk = 'File dokumen berhasil dihapus.';
         }
+    } elseif ($action === 'delete_submission') {
+        $subId = trim((string)($_POST['submission_id'] ?? ''));
+        if ($subId !== '') {
+            $stmt = $pdo->prepare('SELECT file_path, gdrive_url FROM submissions WHERE id = ? LIMIT 1');
+            $stmt->execute([$subId]);
+            $row = $stmt->fetch();
+            if ($row) {
+                if (!empty($row['file_path'])) {
+                    $localPath = dirname(__DIR__) . '/storage/uploads/' . basename((string)$row['file_path']);
+                    if (is_file($localPath)) {
+                        @unlink($localPath);
+                    }
+                }
+                $driveDeleted = false;
+                if (!empty($row['gdrive_url'])) {
+                    $curSettings = getPageSettings($pdo);
+                    $webhook = trim((string)($curSettings['gdrive_webhook_url'] ?? ''));
+                    if ($webhook !== '') {
+                        $driveDeleted = deleteFromGoogleDrive($webhook, (string)$row['gdrive_url']);
+                    }
+                }
+                $del = $pdo->prepare('DELETE FROM submissions WHERE id = ?');
+                $del->execute([$subId]);
+                $flashOk = $driveDeleted
+                    ? 'Data pelamar berhasil dihapus dari server & Google Drive!'
+                    : 'Data pelamar berhasil dihapus dari server.';
+            }
+        }
     }
 }
 
@@ -175,6 +237,7 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
   <title>Pengaturan Portal — MagangHub BPS Barru</title>
   <link rel="icon" type="image/png" href="../public/Logo_BPS.png" />
   <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }</style>
 </head>
@@ -264,6 +327,13 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
                             Google Drive
                           </a>
                         <?php endif; ?>
+                        <button
+                          type="button"
+                          onclick="confirmDeleteSubmission('<?= e($sub['id']) ?>', '<?= e($sub['full_name']) ?>', <?= !empty($sub['gdrive_url']) ? 'true' : 'false' ?>)"
+                          class="rounded-lg bg-rose-50 px-3 py-1.5 text-xs font-semibold text-rose-700 hover:bg-rose-100"
+                        >
+                          Hapus
+                        </button>
                       </div>
                     </td>
                   </tr>
@@ -273,6 +343,10 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
           </table>
         </div>
       </div>
+      <form id="delSubmissionForm" method="POST" class="hidden">
+        <input type="hidden" name="action" value="delete_submission" />
+        <input type="hidden" name="submission_id" id="delSubmissionId" value="" />
+      </form>
 
     <?php else: ?>
       <?php if ($flashOk): ?>
@@ -323,7 +397,7 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
                 <div class="mt-1.5 flex items-center justify-between text-xs">
                   <?php if (!empty($settings['stage1_rules_pdf']) && is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
                     <a href="../preview.php" target="_blank" class="font-semibold text-emerald-700 hover:underline">Lihat Preview Aktif</a>
-                    <button type="submit" form="delStage1" onclick="return confirm('Hapus draf PDF Portofolio?')" class="font-semibold text-rose-600 hover:underline">Hapus PDF</button>
+                    <button type="button" onclick="confirmDeleteDoc('delStage1', 'Draf PDF Ketentuan')" class="font-semibold text-rose-600 hover:underline">Hapus PDF</button>
                   <?php else: ?>
                     <span class="text-slate-400">Kosong &rarr; otomatis Coming Soon</span>
                   <?php endif; ?>
@@ -337,7 +411,7 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
                 <div class="mt-1.5 flex items-center justify-between text-xs">
                   <?php if (!empty($settings['template_doc']) && is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['template_doc']))): ?>
                     <a href="../doc.php?f=<?= rawurlencode((string)$settings['template_doc']) ?>&dl=1" class="font-semibold text-emerald-700 hover:underline">Unduh Format Aktif</a>
-                    <button type="submit" form="delTemplate" onclick="return confirm('Hapus file format/template?')" class="font-semibold text-rose-600 hover:underline">Hapus Format</button>
+                    <button type="button" onclick="confirmDeleteDoc('delTemplate', 'File Format / Template')" class="font-semibold text-rose-600 hover:underline">Hapus Format</button>
                   <?php else: ?>
                     <span class="text-slate-400">Belum ada file format/template</span>
                   <?php endif; ?>
@@ -383,7 +457,7 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
               <div class="flex items-center justify-between text-xs">
                 <?php if (!empty($settings['stage2_info_pdf']) && is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
                   <a href="../dokumen/<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="font-semibold text-emerald-700 hover:underline">Lihat PDF Aktif</a>
-                  <button type="submit" form="delStage2" onclick="return confirm('Hapus draf PDF Wawancara?')" class="font-semibold text-rose-600 hover:underline">Hapus PDF</button>
+                  <button type="button" onclick="confirmDeleteDoc('delStage2', 'Draf PDF Wawancara')" class="font-semibold text-rose-600 hover:underline">Hapus PDF</button>
                 <?php else: ?>
                   <span class="text-slate-400">Kosong &rarr; otomatis Coming Soon</span>
                 <?php endif; ?>
@@ -412,5 +486,60 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
       <form id="delStage2" method="POST" class="hidden"><input type="hidden" name="action" value="delete_doc" /><input type="hidden" name="target" value="stage2" /></form>
     <?php endif; ?>
   </main>
+
+  <script>
+    function confirmDeleteDoc(formId, label) {
+      Swal.fire({
+        title: 'Hapus ' + label + '?',
+        text: 'File ini akan dihapus permanen dari server.',
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Ya, Hapus!',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          document.getElementById(formId).submit();
+        }
+      });
+    }
+
+    function confirmDeleteSubmission(id, name, hasDrive) {
+      Swal.fire({
+        title: 'Hapus Berkas Pelamar?',
+        html: 'Data &amp; file milik <b>' + name + '</b> akan dihapus dari server' + (hasDrive ? ' <b>serta dipindahkan ke Trash Google Drive</b>.' : '.'),
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#e11d48',
+        cancelButtonColor: '#64748b',
+        confirmButtonText: 'Ya, Hapus!',
+        cancelButtonText: 'Batal'
+      }).then((result) => {
+        if (result.isConfirmed) {
+          document.getElementById('delSubmissionId').value = id;
+          document.getElementById('delSubmissionForm').submit();
+        }
+      });
+    }
+
+    <?php if ($flashOk): ?>
+      Swal.fire({
+        icon: 'success',
+        title: 'Berhasil',
+        text: <?= json_encode($flashOk) ?>,
+        confirmButtonColor: '#1D63B8',
+        timer: 2500,
+        showConfirmButton: false
+      });
+    <?php elseif ($flashErr): ?>
+      Swal.fire({
+        icon: 'error',
+        title: 'Gagal',
+        text: <?= json_encode($flashErr) ?>,
+        confirmButtonColor: '#1D63B8'
+      });
+    <?php endif; ?>
+  </script>
 </body>
 </html>

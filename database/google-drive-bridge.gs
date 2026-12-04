@@ -1,23 +1,28 @@
 /**
- * Google Apps Script — Auto-Upload Portofolio ke Google Drive
+ * Google Apps Script — Auto-Upload & Auto-Delete Portofolio di Google Drive
  *
- * Cara Pasang (2 Menit):
- * 1. Buka https://script.google.com -> klik "New project"
- * 2. Hapus isi default, lalu paste seluruh kode di bawah ini.
- * 3. Ganti FOLDER_ID dengan ID folder Google Drive Anda
- *    (dari URL: https://drive.google.com/drive/folders/INI_ADALAH_FOLDER_ID)
- * 4. Klik "Deploy" -> "New deployment" -> Type: "Web app"
- *    - Execute as: Me
- *    - Who has access: Anyone
- * 5. Klik "Deploy", izinkan akses Google Drive, lalu salin URL Web App
- *    dan tempel di Dashboard Admin (/admin/) -> kolom "URL Auto-Upload Google Drive".
+ * Cara Update Deployment (URL tetap sama!):
+ * 1. Paste kode ini di https://script.google.com
+ * 2. Klik "Deploy" -> "Manage deployments" -> klik ikon Pensil (Edit)
+ * 3. Version: pilih "New version" -> klik "Deploy"
  */
 
-const FOLDER_ID = 'GANTI_DENGAN_ID_FOLDER_GOOGLE_DRIVE_ANDA';
+const FOLDER_ID = '1HviC2VT-DfVTXVk3zmVU68wWNS4AYjqi';
 
 function doPost(e) {
   try {
     const data = JSON.parse(e.postData.contents);
+
+    // Hapus file di Google Drive (pindah ke Trash)
+    if (data.action === 'delete' && data.fileId) {
+      const file = DriveApp.getFileById(data.fileId);
+      file.setTrashed(true);
+      return ContentService
+        .createTextOutput(JSON.stringify({ success: true, deleted: true }))
+        .setMimeType(ContentService.MimeType.JSON);
+    }
+
+    // Upload file baru ke folder Google Drive
     const bytes = Utilities.base64Decode(data.fileBase64);
     const blob = Utilities.newBlob(
       bytes,
