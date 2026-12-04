@@ -33,7 +33,8 @@ function uploadToGoogleDrive(string $webhookUrl, string $filePath, string $drive
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_TIMEOUT        => 45,
+        CURLOPT_POSTREDIR      => 7,
+        CURLOPT_TIMEOUT        => 60,
     ]);
     $response = curl_exec($ch);
     curl_close($ch);
@@ -77,7 +78,7 @@ try {
     if ($_FILES['file']['error'] !== UPLOAD_ERR_OK) {
         $code = (int)$_FILES['file']['error'];
         $msg = match ($code) {
-            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file melebihi batas upload server (maks. 20 MB).',
+            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file melebihi batas upload server (maks. 30 MB).',
             UPLOAD_ERR_NO_FILE => 'Mohon pilih file PDF portofolio terlebih dahulu.',
             default => 'Gagal menerima file upload (kode error: ' . $code . ').',
         };
@@ -87,10 +88,10 @@ try {
     }
 
     $file = $_FILES['file'];
-    $maxBytes = 20 * 1024 * 1024;
+    $maxBytes = 30 * 1024 * 1024;
     if ((int)$file['size'] > $maxBytes) {
         http_response_code(400);
-        echo json_encode(['error' => 'Ukuran file PDF melebihi batas maksimal 20 MB.']);
+        echo json_encode(['error' => 'Ukuran file PDF melebihi batas maksimal 30 MB.']);
         exit;
     }
 

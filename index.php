@@ -194,7 +194,7 @@ $formState = getFormScheduleState($settings);
 
       <div id="submitFormWrap">
         <h3 class="pr-8 text-lg font-bold text-slate-900"><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></h3>
-        <p class="mt-1 text-xs text-slate-500">Lengkapi data diri dan unggah file portofolio (hanya PDF, maks. 20 MB).</p>
+        <p class="mt-1 text-xs text-slate-500">Lengkapi data diri dan unggah file portofolio (hanya PDF, maks. 30 MB).</p>
 
         <div id="submitError" class="mt-4 hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"></div>
 
@@ -215,7 +215,7 @@ $formState = getFormScheduleState($settings);
           </div>
 
           <div>
-            <label class="mb-1 block text-xs font-semibold text-slate-700">Unggah File Portofolio (Hanya PDF, maks. 20 MB) <span class="text-rose-500">*</span></label>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Unggah File Portofolio (Hanya PDF, maks. 30 MB) <span class="text-rose-500">*</span></label>
             <input type="file" name="file" accept="application/pdf,.pdf" required class="w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 text-xs text-slate-700" />
           </div>
 
@@ -287,8 +287,8 @@ $formState = getFormScheduleState($settings);
         Swal.fire({ icon: 'error', title: 'Format Tidak Valid', text: 'Hanya file berformat PDF (.pdf) yang diperbolehkan.', confirmButtonColor: '#1D63B8' });
         return;
       }
-      if (fileInput.files[0].size > 20 * 1024 * 1024) {
-        Swal.fire({ icon: 'error', title: 'Ukuran Terlalu Besar', text: 'Ukuran file PDF maksimal 20 MB.', confirmButtonColor: '#1D63B8' });
+      if (fileInput.files[0].size > 30 * 1024 * 1024) {
+        Swal.fire({ icon: 'error', title: 'Ukuran Terlalu Besar', text: 'Ukuran file PDF maksimal 30 MB.', confirmButtonColor: '#1D63B8' });
         return;
       }
 

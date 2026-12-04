@@ -123,7 +123,7 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
         <li class="relative">
           <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">3</span>
           <p class="text-xs font-bold text-slate-800">Lengkapi &amp; Simpan sebagai PDF</p>
-          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">Susun portofolio sesuai format lalu simpan dalam 1 file <b>PDF (maks. 20 MB)</b>.</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">Susun portofolio sesuai format lalu simpan dalam 1 file <b>PDF (maks. 30 MB)</b>.</p>
         </li>
         <li class="relative">
           <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">4</span>

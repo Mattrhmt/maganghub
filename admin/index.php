@@ -100,6 +100,7 @@ function deleteFromGoogleDrive(string $webhookUrl, string $gdriveUrl): bool {
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
+        CURLOPT_POSTREDIR      => 7,
         CURLOPT_TIMEOUT        => 25,
     ]);
     $response = curl_exec($ch);
