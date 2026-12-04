@@ -122,6 +122,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $stage1Label = trim((string)($_POST['stage1_label'] ?? ''));
         $isFormOpen = !empty($_POST['is_form_open']) ? 1 : 0;
         $gdriveWebhook = trim((string)($_POST['gdrive_webhook_url'] ?? ''));
+        $rawStart = trim((string)($_POST['form_start_at'] ?? ''));
+        $rawEnd = trim((string)($_POST['form_end_at'] ?? ''));
+        $formStartAt = $rawStart !== '' ? str_replace('T', ' ', $rawStart) . (strlen($rawStart) === 16 ? ':00' : '') : null;
+        $formEndAt = $rawEnd !== '' ? str_replace('T', ' ', $rawEnd) . (strlen($rawEnd) === 16 ? ':00' : '') : null;
         $stage2Label = trim((string)($_POST['stage2_label'] ?? ''));
         $zoomUrl = trim((string)($_POST['zoom_url'] ?? ''));
         $isZoomActive = $zoomUrl !== '' ? 1 : 0;
@@ -138,12 +142,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare(
                 'UPDATE page_settings
                  SET header_title = ?, header_subtitle = ?, stage1_label = ?, is_form_open = ?, gdrive_webhook_url = ?,
+                     form_start_at = ?, form_end_at = ?,
                      stage2_label = ?, zoom_url = ?, is_zoom_active = ?, contact_info = ?,
                      btn_stage1_rules = ?, btn_template_doc = ?, btn_form_submit = ?, btn_stage2_info = ?, btn_zoom = ?
                  WHERE id = 1'
             );
             $stmt->execute([
                 $headerTitle, $headerSubtitle, $stage1Label, $isFormOpen, $gdriveWebhook,
+                $formStartAt, $formEndAt,
                 $stage2Label, $zoomUrl, $isZoomActive, $contactInfo,
                 $btnStage1Rules, $btnTemplateDoc, $btnFormSubmit, $btnStage2Info, $btnZoom,
             ]);
@@ -429,6 +435,17 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
                 </label>
               </div>
               <input type="text" name="btn_form_submit" value="<?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?>" placeholder="Nama tombol" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+
+              <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <div>
+                  <label class="mb-1 block text-[11px] font-semibold text-slate-600">Waktu Mulai (WITA)</label>
+                  <input type="datetime-local" name="form_start_at" value="<?= !empty($settings['form_start_at']) ? e(date('Y-m-d\TH:i', strtotime((string)$settings['form_start_at']))) : '' ?>" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+                </div>
+                <div>
+                  <label class="mb-1 block text-[11px] font-semibold text-slate-600">Batas Akhir (WITA)</label>
+                  <input type="datetime-local" name="form_end_at" value="<?= !empty($settings['form_end_at']) ? e(date('Y-m-d\TH:i', strtotime((string)$settings['form_end_at']))) : '' ?>" class="w-full rounded-xl border border-slate-300 bg-white px-2.5 py-2 text-xs" />
+                </div>
+              </div>
 
               <div>
                 <label class="mb-1 block text-[11px] font-semibold text-slate-600">URL Auto-Upload Google Drive (Google Apps Script Web App)</label>

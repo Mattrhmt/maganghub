@@ -31,6 +31,7 @@ try {
 
 $hasStage1Pdf = !empty($settings['stage1_rules_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']));
 $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']));
+$formState = getFormScheduleState($settings);
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -99,22 +100,57 @@ $hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/stor
             </div>
           <?php endif; ?>
 
-          <?php if (!empty($settings['is_form_open'])): ?>
+          <?php if ($formState['open']): ?>
             <button
               type="button"
               onclick="openSubmitModal()"
               class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Submit</span>
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white"><?= e($formState['badge']) ?></span>
             </button>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
               <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500"><?= e($formState['badge']) ?></span>
             </div>
           <?php endif; ?>
+
+          <?php if ($formState['note'] !== ''): ?>
+            <p class="pt-0.5 text-center text-[11px] font-medium text-slate-500">
+              <?= e($formState['note']) ?>
+            </p>
+          <?php endif; ?>
         </div>
+      </section>
+
+      <!-- Panduan Alur Peserta (Timeline Ringkas) -->
+      <section class="mt-7 rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-xs">
+        <p class="mb-4 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
+          Panduan Alur Pengumpulan Portofolio
+        </p>
+        <ol class="relative ml-3 space-y-4 border-l-2 border-sky-100 pl-5">
+          <li class="relative">
+            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">1</span>
+            <p class="text-xs font-bold text-slate-800">Baca Draf Ketentuan</p>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Klik tombol <b><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio') ?></b> untuk membaca aturan seleksi.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">2</span>
+            <p class="text-xs font-bold text-slate-800">Unduh Format Portofolio</p>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Klik tombol <b>Unduh Format Portofolio</b> yang ada di bagian bawah halaman ketentuan.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">3</span>
+            <p class="text-xs font-bold text-slate-800">Lengkapi &amp; Simpan sebagai PDF</p>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Isi portofolio sesuai format lalu simpan dalam 1 file <b>PDF (maks. 20 MB)</b>.</p>
+          </li>
+          <li class="relative">
+            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">4</span>
+            <p class="text-xs font-bold text-slate-800">Kembali &amp; Upload Portofolio</p>
+            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Kembali ke halaman ini, klik <b><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></b>, lalu unggah file PDF Anda sebelum batas waktu.</p>
+          </li>
+        </ol>
       </section>
 
       <!-- Bagian 2 — Wawancara -->

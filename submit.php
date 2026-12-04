@@ -51,9 +51,10 @@ function uploadToGoogleDrive(string $webhookUrl, string $filePath, string $drive
 try {
     $pdo = getDb();
     $settings = getPageSettings($pdo);
-    if (empty($settings['is_form_open'])) {
+    $formState = getFormScheduleState($settings);
+    if (!$formState['open']) {
         http_response_code(403);
-        echo json_encode(['error' => 'Maaf, formulir pendaftaran saat ini sedang ditutup.']);
+        echo json_encode(['error' => $formState['reason'] ?: 'Maaf, formulir pendaftaran saat ini sedang ditutup.']);
         exit;
     }
 

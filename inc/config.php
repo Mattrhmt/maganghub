@@ -1,6 +1,8 @@
 <?php
 declare(strict_types=1);
 
+date_default_timezone_set('Asia/Makassar');
+
 if (session_status() === PHP_SESSION_NONE) {
     session_start();
 }
@@ -81,6 +83,8 @@ function ensureFormUrlColumn(PDO $pdo): void {
         $extraCols = [
             'form_url'           => 'TEXT DEFAULT NULL',
             'gdrive_webhook_url' => 'TEXT DEFAULT NULL',
+            'form_start_at'      => 'DATETIME DEFAULT NULL',
+            'form_end_at'        => 'DATETIME DEFAULT NULL',
             'template_doc'       => 'VARCHAR(255) DEFAULT NULL',
             'btn_stage1_rules'   => "VARCHAR(160) DEFAULT 'Ketentuan Seleksi Portofolio & Berkas'",
             'btn_template_doc'   => "VARCHAR(160) DEFAULT 'Unduh Format / Template'",
@@ -156,6 +160,55 @@ function generateUuidV4(): string {
     $data[6] = chr((ord($data[6]) & 0x0f) | 0x40);
     $data[8] = chr((ord($data[8]) & 0x3f) | 0x80);
     return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}
+
+function getFormScheduleState(array $settings): array {
+    if (empty($settings['is_form_open'])) {
+        return [
+            'open'   => false,
+            'badge'  => 'Coming Soon',
+            'reason' => 'Formulir pendaftaran saat ini sedang ditutup oleh panitia.',
+            'note'   => '',
+        ];
+    }
+
+    $now = time();
+    $startStr = trim((string)($settings['form_start_at'] ?? ''));
+    $endStr = trim((string)($settings['form_end_at'] ?? ''));
+    $startTs = $startStr !== '' ? strtotime($startStr) : false;
+    $endTs = $endStr !== '' ? strtotime($endStr) : false;
+
+    if ($startTs !== false && $now < $startTs) {
+        $fmt = date('d M Y, H:i', $startTs) . ' WITA';
+        return [
+            'open'   => false,
+            'badge'  => 'Belum Dibuka',
+            'reason' => 'Formulir baru dibuka mulai ' . $fmt . '.',
+            'note'   => 'Dibuka mulai: ' . $fmt,
+        ];
+    }
+
+    if ($endTs !== false && $now > $endTs) {
+        $fmt = date('d M Y, H:i', $endTs) . ' WITA';
+        return [
+            'open'   => false,
+            'badge'  => 'Waktu Habis',
+            'reason' => 'Batas waktu pengumpulan berakhir pada ' . $fmt . '.',
+            'note'   => 'Batas pengumpulan berakhir: ' . $fmt,
+        ];
+    }
+
+    $note = '';
+    if ($endTs !== false) {
+        $note = 'Batas pengumpulan: ' . date('d M Y, H:i', $endTs) . ' WITA';
+    }
+
+    return [
+        'open'   => true,
+        'badge'  => 'Submit',
+        'reason' => '',
+        'note'   => $note,
+    ];
 }
 
 function generateReceiptCode(): string {
