@@ -284,7 +284,7 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
             <button type="submit" class="rounded-xl bg-[#1D63B8] px-4 py-2 text-sm font-semibold text-white hover:bg-[#17529b]">Cari</button>
           </form>
           <a href="export.php<?= $search !== '' ? '?q=' . rawurlencode($search) : '' ?>" class="rounded-xl bg-emerald-600 px-4 py-2 text-sm font-semibold text-white hover:bg-emerald-700">
-            Export CSV / Excel
+            Export ZIP Portofolio
           </a>
         </div>
 

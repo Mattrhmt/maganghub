@@ -40,8 +40,8 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
   <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <a href="index.php" class="shrink-0 rounded-full border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs font-bold text-slate-700 hover:bg-slate-100">
-          &larr; Kembali
+        <a href="index.php" aria-label="Kembali" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-base font-bold text-slate-700 transition hover:bg-slate-100">
+          &larr;
         </a>
         <h1 class="truncate text-sm font-bold text-slate-900 sm:text-base"><?= e($title) ?></h1>
       </div>
@@ -60,9 +60,6 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
         Dokumen ketentuan belum tersedia.
       </div>
     <?php else: ?>
-      <div id="pdfLoading" class="rounded-2xl border border-slate-200 bg-white p-8 text-center text-sm text-slate-500 shadow-xs">
-        Memuat pratinjau dokumen...
-      </div>
       <div id="pdfContainer" class="space-y-4"></div>
     <?php endif; ?>
   </main>
@@ -71,16 +68,13 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
   <div class="fixed inset-x-0 bottom-0 z-40 border-t border-slate-200 bg-white/95 px-4 py-3 shadow-[0_-4px_20px_rgba(15,23,42,0.08)] backdrop-blur">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-3">
       <?php if ($templateExists): ?>
-        <div class="hidden sm:block">
-          <p class="text-xs font-bold text-slate-800">Siap menyusun berkas?</p>
-          <p class="text-[11px] text-slate-500">Unduh format template resmi sebelum mengunggah portofolio.</p>
-        </div>
+        <p class="hidden text-xs font-bold text-slate-700 sm:block">Unduh Format Portofolio</p>
         <a
           href="doc.php?f=<?= rawurlencode($templateFile) ?>&dl=1"
           class="flex w-full items-center justify-center gap-2 rounded-full bg-[#1D63B8] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#17529b] sm:w-auto"
         >
           <span>&#11015;</span>
-          <span><?= e($templateBtnLabel) ?></span>
+          <span>Unduh Format Portofolio</span>
         </a>
       <?php else: ?>
         <div class="flex w-full items-center justify-between gap-3">
@@ -98,7 +92,6 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
     <script>
       (async function () {
         const url = 'doc.php?f=<?= rawurlencode($pdfFile) ?>';
-        const loadingEl = document.getElementById('pdfLoading');
         const container = document.getElementById('pdfContainer');
 
         try {
@@ -106,7 +99,6 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
             'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
           const pdf = await pdfjsLib.getDocument(url).promise;
-          loadingEl.remove();
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
@@ -122,8 +114,8 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
             await page.render({ canvasContext: ctx, viewport }).promise;
           }
         } catch (err) {
-          loadingEl.innerHTML =
-            'Gagal memuat pratinjau di browser ini. <a href="' + url + '" class="font-bold text-[#1D63B8] underline">Klik di sini untuk membuka/mengunduh PDF</a>.';
+          container.innerHTML =
+            '<div class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">Gagal memuat pratinjau. <a href="' + url + '" class="font-bold text-[#1D63B8] underline">Buka / Unduh PDF</a></div>';
         }
       })();
     </script>

@@ -76,7 +76,7 @@ try {
     if ($_FILES['file']['error'] !== UPLOAD_ERR_OK) {
         $code = (int)$_FILES['file']['error'];
         $msg = match ($code) {
-            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file melebihi batas upload server (maks. 10 MB).',
+            UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file melebihi batas upload server (maks. 20 MB).',
             UPLOAD_ERR_NO_FILE => 'Mohon pilih file PDF portofolio terlebih dahulu.',
             default => 'Gagal menerima file upload (kode error: ' . $code . ').',
         };
@@ -86,10 +86,10 @@ try {
     }
 
     $file = $_FILES['file'];
-    $maxBytes = 10 * 1024 * 1024;
+    $maxBytes = 20 * 1024 * 1024;
     if ((int)$file['size'] > $maxBytes) {
         http_response_code(400);
-        echo json_encode(['error' => 'Ukuran file PDF melebihi batas maksimal 10 MB.']);
+        echo json_encode(['error' => 'Ukuran file PDF melebihi batas maksimal 20 MB.']);
         exit;
     }
 
