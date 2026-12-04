@@ -2,10 +2,11 @@
 declare(strict_types=1);
 
 $filename = basename((string)($_GET['f'] ?? ''));
+$forceDownload = !empty($_GET['dl']);
 $lower = strtolower($filename);
 
 $mimeMap = [
-    '.pdf'  => ['type' => 'application/pdf', 'disposition' => 'inline'],
+    '.pdf'  => ['type' => 'application/pdf', 'disposition' => $forceDownload ? 'attachment' : 'inline'],
     '.doc'  => ['type' => 'application/msword', 'disposition' => 'attachment'],
     '.docx' => ['type' => 'application/vnd.openxmlformats-officedocument.wordprocessingml.document', 'disposition' => 'attachment'],
 ];

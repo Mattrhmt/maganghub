@@ -79,23 +79,28 @@ function ensureFormUrlColumn(PDO $pdo): void {
     $checked = true;
     try {
         $extraCols = [
-            'form_url'          => 'TEXT DEFAULT NULL',
-            'template_doc'      => 'VARCHAR(255) DEFAULT NULL',
-            'btn_stage1_rules'  => "VARCHAR(160) DEFAULT 'Ketentuan Seleksi Portofolio & Berkas'",
-            'btn_template_doc'  => "VARCHAR(160) DEFAULT 'Unduh Template Dokumen'",
-            'btn_form_submit'   => "VARCHAR(160) DEFAULT 'Formulir Submit Portofolio & Berkas'",
-            'btn_stage2_info'   => "VARCHAR(160) DEFAULT 'Informasi Seleksi Wawancara'",
-            'btn_zoom'          => "VARCHAR(160) DEFAULT 'Zoom Wawancara'",
-            'show_stage1_rules' => 'TINYINT(1) NOT NULL DEFAULT 1',
-            'show_form_submit'  => 'TINYINT(1) NOT NULL DEFAULT 1',
-            'show_stage2_info'  => 'TINYINT(1) NOT NULL DEFAULT 1',
-            'show_zoom'         => 'TINYINT(1) NOT NULL DEFAULT 1',
+            'form_url'           => 'TEXT DEFAULT NULL',
+            'gdrive_webhook_url' => 'TEXT DEFAULT NULL',
+            'template_doc'       => 'VARCHAR(255) DEFAULT NULL',
+            'btn_stage1_rules'   => "VARCHAR(160) DEFAULT 'Ketentuan Seleksi Portofolio & Berkas'",
+            'btn_template_doc'   => "VARCHAR(160) DEFAULT 'Unduh Format / Template'",
+            'btn_form_submit'    => "VARCHAR(160) DEFAULT 'Formulir Submit Portofolio'",
+            'btn_stage2_info'    => "VARCHAR(160) DEFAULT 'Informasi Seleksi Wawancara'",
+            'btn_zoom'           => "VARCHAR(160) DEFAULT 'Zoom Wawancara'",
+            'show_stage1_rules'  => 'TINYINT(1) NOT NULL DEFAULT 1',
+            'show_form_submit'   => 'TINYINT(1) NOT NULL DEFAULT 1',
+            'show_stage2_info'   => 'TINYINT(1) NOT NULL DEFAULT 1',
+            'show_zoom'          => 'TINYINT(1) NOT NULL DEFAULT 1',
         ];
         foreach ($extraCols as $colName => $colDef) {
             $exists = $pdo->query("SHOW COLUMNS FROM page_settings LIKE '{$colName}'")->fetch();
             if (!$exists) {
                 $pdo->exec("ALTER TABLE page_settings ADD COLUMN `{$colName}` {$colDef}");
             }
+        }
+        $driveCol = $pdo->query("SHOW COLUMNS FROM submissions LIKE 'gdrive_url'")->fetch();
+        if (!$driveCol) {
+            $pdo->exec('ALTER TABLE submissions ADD COLUMN `gdrive_url` TEXT DEFAULT NULL');
         }
     } catch (Throwable $e) {
         // Ignore if table doesn't exist yet

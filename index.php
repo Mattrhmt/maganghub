@@ -11,20 +11,26 @@ try {
 } catch (Throwable $e) {
     $dbError = 'Gagal terhubung ke database MySQL. Periksa konfigurasi .env Anda.';
     $settings = [
-        'header_title' => 'MagangHub BPS Kabupaten Barru',
-        'header_subtitle' => 'Seleksi Formasi Asistensi Publisitas dan Kehumasan — BPS Kabupaten Barru',
-        'stage1_label' => 'Seleksi Portofolio & Berkas: Coming Soon',
-        'stage1_rules_pdf' => null,
-        'form_url' => '',
-        'is_form_open' => 1,
-        'stage2_label' => 'Seleksi Wawancara: Coming Soon',
-        'stage2_info_pdf' => null,
-        'zoom_url' => '',
-        'is_zoom_active' => 0,
-        'contact_info' => 'Narahubung Panitia: WA 0812-3456-7890 | bps7311@bps.go.id',
+        'header_title'       => 'MagangHub BPS Kabupaten Barru',
+        'header_subtitle'    => 'Seleksi Formasi Asistensi Publisitas dan Kehumasan - BPS Kabupaten Barru',
+        'stage1_label'       => 'Seleksi Portofolio',
+        'stage1_rules_pdf'   => null,
+        'template_doc'       => null,
+        'is_form_open'       => 1,
+        'stage2_label'       => 'Seleksi Wawancara',
+        'stage2_info_pdf'    => null,
+        'zoom_url'           => '',
+        'contact_info'       => 'Narahubung Panitia: WA 0812-3456-7890 | bps7311@bps.go.id',
+        'btn_stage1_rules'   => 'Ketentuan Seleksi Portofolio',
+        'btn_form_submit'    => 'Formulir Submit Portofolio',
+        'btn_stage2_info'    => 'Informasi Seleksi Wawancara',
+        'btn_zoom'           => 'Zoom Wawancara',
     ];
     $position = ['id' => 1, 'name' => 'Asistensi Publisitas dan Kehumasan', 'quota' => 1];
 }
+
+$hasStage1Pdf = !empty($settings['stage1_rules_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']));
+$hasStage2Pdf = !empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']));
 ?>
 <!DOCTYPE html>
 <html lang="id">
@@ -77,36 +83,33 @@ try {
         <?php endif; ?>
 
         <div class="space-y-3">
-          <?php if (!empty($settings['stage1_rules_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
+          <?php if ($hasStage1Pdf): ?>
             <a
-              href="dokumen/<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
-              target="_blank"
-              rel="noopener noreferrer"
+              href="preview.php"
               class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
-              <span><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
-            </a>
-          <?php else: ?>
-            <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-              <span><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?></span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
-            </div>
-          <?php endif; ?>
-
-          <?php if (trim((string)($settings['form_url'] ?? '')) !== ''): ?>
-            <a
-              href="<?= e($settings['form_url']) ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
-            >
-              <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio & Berkas') ?></span>
+              <span><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio') ?></span>
               <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Buka</span>
             </a>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-              <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio & Berkas') ?></span>
+              <span><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio') ?></span>
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
+            </div>
+          <?php endif; ?>
+
+          <?php if (!empty($settings['is_form_open'])): ?>
+            <button
+              type="button"
+              onclick="openSubmitModal()"
+              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+            >
+              <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></span>
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Submit</span>
+            </button>
+          <?php else: ?>
+            <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
+              <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></span>
               <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
             </div>
           <?php endif; ?>
@@ -122,7 +125,7 @@ try {
         <?php endif; ?>
 
         <div class="space-y-3">
-          <?php if (!empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
+          <?php if ($hasStage2Pdf): ?>
             <a
               href="dokumen/<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
               target="_blank"
@@ -161,7 +164,9 @@ try {
 
     <!-- Footer -->
     <footer class="mt-12 w-full max-w-[520px] border-t border-slate-200 pt-5 text-center text-xs text-slate-500">
-      <p><?= e($settings['contact_info']) ?></p>
+      <?php if (trim((string)$settings['contact_info']) !== ''): ?>
+        <p><?= e($settings['contact_info']) ?></p>
+      <?php endif; ?>
       <div class="mt-3 flex items-center justify-center gap-3">
         <span>&copy; <?= date('Y') ?> BPS Kabupaten Barru</span>
         <span>&bull;</span>
@@ -171,5 +176,120 @@ try {
       </div>
     </footer>
   </main>
+
+  <!-- Modal Formulir Submit Portofolio -->
+  <div id="submitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
+      <button type="button" onclick="closeSubmitModal()" class="absolute right-4 top-4 rounded-full px-3 py-1 text-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">&times;</button>
+
+      <div id="submitFormWrap">
+        <h3 class="pr-8 text-lg font-bold text-slate-900"><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></h3>
+        <p class="mt-1 text-xs text-slate-500">Lengkapi data diri dan unggah file PDF portofolio Anda (maks. 10 MB).</p>
+
+        <div id="submitError" class="mt-4 hidden rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs font-medium text-rose-700"></div>
+
+        <form id="submitForm" class="mt-4 space-y-4">
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Nama Lengkap <span class="text-rose-500">*</span></label>
+            <input type="text" name="full_name" required placeholder="Masukkan nama lengkap Anda" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]" />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Asal Universitas / Kampus <span class="text-rose-500">*</span></label>
+            <input type="text" name="university_major" required placeholder="Contoh: Universitas Hasanuddin" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]" />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Nomor Telepon / WhatsApp <span class="text-rose-500">*</span></label>
+            <input type="tel" name="whatsapp" required placeholder="08xxxxxxxxxx" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm text-slate-900 outline-none focus:border-[#1D63B8]" />
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Unggah File Portofolio (PDF, maks. 10 MB) <span class="text-rose-500">*</span></label>
+            <input type="file" name="file" accept="application/pdf,.pdf" required class="w-full rounded-xl border border-dashed border-slate-300 bg-slate-50 px-3 py-2.5 text-xs text-slate-700" />
+          </div>
+
+          <button id="submitBtn" type="submit" class="w-full rounded-full bg-[#1D63B8] py-3 text-sm font-bold text-white shadow-md hover:bg-[#17529b] disabled:opacity-60">
+            Kirim Portofolio
+          </button>
+        </form>
+      </div>
+
+      <div id="submitSuccessWrap" class="hidden py-4 text-center">
+        <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">&#10003;</div>
+        <h3 class="text-xl font-bold text-slate-900">Portofolio Berhasil Dikirim!</h3>
+        <p class="mt-2 text-sm text-slate-600">
+          Terima kasih, <span id="receiptName" class="font-semibold text-slate-900"></span> (<span id="receiptUniv" class="text-slate-700"></span>). Berkas Anda telah diterima.
+        </p>
+        <div class="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+          <p class="text-xs font-semibold uppercase tracking-wider text-emerald-700">Nomor Bukti Pengiriman</p>
+          <p id="receiptCode" class="mt-2 font-mono text-2xl font-bold tracking-wider text-slate-900"></p>
+          <p class="mt-2 text-xs text-slate-500">Simpan atau screenshot nomor bukti ini sebagai tanda terima.</p>
+        </div>
+        <button type="button" onclick="closeSubmitModal()" class="mt-6 w-full rounded-full bg-[#1D63B8] py-3 text-sm font-bold text-white hover:bg-[#17529b]">
+          Selesai &amp; Kembali ke Portal
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function openSubmitModal() {
+      document.getElementById('submitError').classList.add('hidden');
+      document.getElementById('submitFormWrap').classList.remove('hidden');
+      document.getElementById('submitSuccessWrap').classList.add('hidden');
+      document.getElementById('submitForm').reset();
+      const m = document.getElementById('submitModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeSubmitModal() {
+      const m = document.getElementById('submitModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    document.getElementById('submitForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      const errBox = document.getElementById('submitError');
+      const btn = document.getElementById('submitBtn');
+      errBox.classList.add('hidden');
+
+      const fileInput = this.querySelector('input[name="file"]');
+      if (!fileInput.files || !fileInput.files[0]) {
+        errBox.textContent = 'Mohon pilih file PDF terlebih dahulu.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+      if (fileInput.files[0].size > 10 * 1024 * 1024) {
+        errBox.textContent = 'Ukuran file PDF maksimal 10 MB.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'Mengunggah Portofolio...';
+      try {
+        const res = await fetch('submit.php', { method: 'POST', body: new FormData(this) });
+        const data = await res.json();
+        if (!res.ok) {
+          errBox.textContent = data.error || 'Gagal mengirim berkas.';
+          errBox.classList.remove('hidden');
+          return;
+        }
+        document.getElementById('receiptName').textContent = data.full_name;
+        document.getElementById('receiptUniv').textContent = data.university;
+        document.getElementById('receiptCode').textContent = data.receipt_code;
+        document.getElementById('submitFormWrap').classList.add('hidden');
+        document.getElementById('submitSuccessWrap').classList.remove('hidden');
+      } catch (err) {
+        errBox.textContent = 'Gagal terhubung ke server.';
+        errBox.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Kirim Portofolio';
+      }
+    });
+  </script>
 </body>
 </html>
