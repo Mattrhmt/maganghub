@@ -22,6 +22,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $zoomUrl = trim((string)($_POST['zoom_url'] ?? ''));
         $isZoomActive = !empty($_POST['is_zoom_active']) ? 1 : 0;
         $contactInfo = trim((string)($_POST['contact_info'] ?? ''));
+        $btnStage1Rules = trim((string)($_POST['btn_stage1_rules'] ?? '')) ?: 'Ketentuan Seleksi Portofolio & Berkas';
+        $btnTemplateDoc = trim((string)($_POST['btn_template_doc'] ?? '')) ?: 'Unduh Template Dokumen';
+        $btnFormSubmit = trim((string)($_POST['btn_form_submit'] ?? '')) ?: 'Formulir Submit Portofolio & Berkas';
+        $btnStage2Info = trim((string)($_POST['btn_stage2_info'] ?? '')) ?: 'Informasi Seleksi Wawancara';
+        $btnZoom = trim((string)($_POST['btn_zoom'] ?? '')) ?: 'Zoom Wawancara';
 
         if ($headerTitle === '') {
             $flashErr = 'Judul utama wajib diisi.';
@@ -29,12 +34,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt = $pdo->prepare(
                 'UPDATE page_settings
                  SET header_title = ?, header_subtitle = ?, stage1_label = ?, form_url = ?, is_form_open = ?,
-                     stage2_label = ?, zoom_url = ?, is_zoom_active = ?, contact_info = ?
+                     stage2_label = ?, zoom_url = ?, is_zoom_active = ?, contact_info = ?,
+                     btn_stage1_rules = ?, btn_template_doc = ?, btn_form_submit = ?, btn_stage2_info = ?, btn_zoom = ?
                  WHERE id = 1'
             );
             $stmt->execute([
                 $headerTitle, $headerSubtitle, $stage1Label, $formUrl, $isFormOpen,
                 $stage2Label, $zoomUrl, $isZoomActive, $contactInfo,
+                $btnStage1Rules, $btnTemplateDoc, $btnFormSubmit, $btnStage2Info, $btnZoom,
             ]);
             $flashOk = 'Pengaturan halaman publik berhasil diperbarui!';
         }
@@ -266,6 +273,32 @@ $settings = getPageSettings($pdo);
         <div>
           <label class="mb-1 block text-xs font-semibold text-slate-700">Informasi Kontak Narahubung (Footer)</label>
           <input type="text" name="contact_info" value="<?= e($settings['contact_info']) ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+        </div>
+
+        <div class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Custom Nama Tombol</h3>
+          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol PDF Ketentuan</label>
+              <input type="text" name="btn_stage1_rules" value="<?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Template DOC</label>
+              <input type="text" name="btn_template_doc" value="<?= e($settings['btn_template_doc'] ?? 'Unduh Template Dokumen') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Formulir Submit</label>
+              <input type="text" name="btn_form_submit" value="<?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio & Berkas') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol PDF Wawancara</label>
+              <input type="text" name="btn_stage2_info" value="<?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+            <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Zoom Wawancara</label>
+              <input type="text" name="btn_zoom" value="<?= e($settings['btn_zoom'] ?? 'Zoom Wawancara') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
+            </div>
+          </div>
         </div>
 
         <div class="flex flex-wrap gap-6 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">

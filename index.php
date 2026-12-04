@@ -86,7 +86,7 @@ try {
                 rel="noopener noreferrer"
                 class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
               >
-                <span>Ketentuan Seleksi Portofolio &amp; Berkas</span>
+                <span><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?></span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
               </a>
             <?php endif; ?>
@@ -96,7 +96,7 @@ try {
                 href="doc.php?f=<?= rawurlencode((string)$settings['template_doc']) ?>"
                 class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
               >
-                <span>Unduh Template Dokumen</span>
+                <span><?= e($settings['btn_template_doc'] ?? 'Unduh Template Dokumen') ?></span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">DOC</span>
               </a>
             <?php endif; ?>
@@ -108,7 +108,7 @@ try {
                 rel="noopener noreferrer"
                 class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
               >
-                <span>Formulir Submit Portofolio &amp; Berkas</span>
+                <span><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio & Berkas') ?></span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Buka</span>
               </a>
             <?php endif; ?>
@@ -134,7 +134,7 @@ try {
                 rel="noopener noreferrer"
                 class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
               >
-                <span>Informasi Seleksi Wawancara</span>
+                <span><?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?></span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
               </a>
             <?php endif; ?>
@@ -146,7 +146,7 @@ try {
                 rel="noopener noreferrer"
                 class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
               >
-                <span>Zoom Wawancara</span>
+                <span><?= e($settings['btn_zoom'] ?? 'Zoom Wawancara') ?></span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Masuk</span>
               </a>
             <?php endif; ?>
