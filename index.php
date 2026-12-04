@@ -76,14 +76,15 @@ try {
 
         <div class="space-y-3">
           <?php if (!empty($settings['stage1_rules_pdf'])): ?>
-            <button
-              type="button"
-              onclick="openPdfModal('Ketentuan Seleksi Portofolio & Berkas', 'doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>')"
+            <a
+              href="doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
+              target="_blank"
+              rel="noopener noreferrer"
               class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span>Ketentuan Seleksi Portofolio &amp; Berkas</span>
               <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
-            </button>
+            </a>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
               <span>Ketentuan Seleksi Portofolio &amp; Berkas</span>
@@ -120,14 +121,15 @@ try {
 
         <div class="space-y-3">
           <?php if (!empty($settings['stage2_info_pdf'])): ?>
-            <button
-              type="button"
-              onclick="openPdfModal('Informasi Seleksi Wawancara', 'doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>')"
+            <a
+              href="doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
+              target="_blank"
+              rel="noopener noreferrer"
               class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
             >
               <span>Informasi Seleksi Wawancara</span>
               <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
-            </button>
+            </a>
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
               <span>Informasi Seleksi Wawancara</span>
@@ -167,43 +169,5 @@ try {
       </div>
     </footer>
   </main>
-
-  <!-- Modal PDF Viewer -->
-  <div id="pdfModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
-    <div class="relative flex max-h-[90vh] w-full max-w-2xl flex-col overflow-hidden rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
-      <button type="button" onclick="closePdfModal()" class="absolute right-4 top-4 rounded-full px-3 py-1 text-slate-400 hover:bg-slate-100 hover:text-slate-700">&times;</button>
-      <h3 id="pdfModalTitle" class="pr-8 text-lg font-bold text-slate-900"></h3>
-      <div class="mt-4 flex flex-1 flex-col gap-3 overflow-hidden">
-        <div class="h-[60vh] w-full overflow-hidden rounded-2xl border border-slate-200 bg-slate-100">
-          <iframe id="pdfModalFrame" src="" class="h-full w-full"></iframe>
-        </div>
-        <div class="flex flex-wrap gap-2">
-          <a id="pdfModalDownload" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center rounded-full bg-[#1D63B8] py-2.5 text-sm font-bold text-white hover:bg-[#17529b]">
-            Buka / Unduh PDF
-          </a>
-          <button type="button" onclick="closePdfModal()" class="inline-flex flex-1 items-center justify-center rounded-full border border-slate-200 bg-slate-100 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-200">
-            Tutup
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    function openPdfModal(title, url) {
-      document.getElementById('pdfModalTitle').textContent = title;
-      document.getElementById('pdfModalFrame').src = url;
-      document.getElementById('pdfModalDownload').href = url;
-      const m = document.getElementById('pdfModal');
-      m.classList.remove('hidden');
-      m.classList.add('flex');
-    }
-    function closePdfModal() {
-      const m = document.getElementById('pdfModal');
-      document.getElementById('pdfModalFrame').src = '';
-      m.classList.add('hidden');
-      m.classList.remove('flex');
-    }
-  </script>
 </body>
 </html>
