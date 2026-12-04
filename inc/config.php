@@ -87,7 +87,9 @@ function ensureFormUrlColumn(PDO $pdo): void {
             'btn_stage2_info'   => "VARCHAR(160) DEFAULT 'Informasi Seleksi Wawancara'",
             'btn_zoom'          => "VARCHAR(160) DEFAULT 'Zoom Wawancara'",
             'show_stage1_rules' => 'TINYINT(1) NOT NULL DEFAULT 1',
+            'show_form_submit'  => 'TINYINT(1) NOT NULL DEFAULT 1',
             'show_stage2_info'  => 'TINYINT(1) NOT NULL DEFAULT 1',
+            'show_zoom'         => 'TINYINT(1) NOT NULL DEFAULT 1',
         ];
         foreach ($extraCols as $colName => $colDef) {
             $exists = $pdo->query("SHOW COLUMNS FROM page_settings LIKE '{$colName}'")->fetch();
