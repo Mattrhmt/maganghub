@@ -42,8 +42,15 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $target = (string)($_POST['target'] ?? '');
         if ($target !== 'stage1' && $target !== 'stage2') {
             $flashErr = 'Target dokumen tidak valid.';
-        } elseif (empty($_FILES['pdf_file']) || $_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
-            $flashErr = 'Mohon pilih file PDF untuk diunggah.';
+        } elseif (empty($_FILES['pdf_file'])) {
+            $flashErr = 'File tidak terkirim (kemungkinan ukuran melebihi batas post_max_size server).';
+        } elseif ($_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
+            $code = (int)$_FILES['pdf_file']['error'];
+            $flashErr = match ($code) {
+                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file PDF melebihi batas upload server PHP (maks. 12 MB).',
+                UPLOAD_ERR_NO_FILE => 'Mohon pilih file PDF terlebih dahulu.',
+                default => 'Gagal menerima file upload (kode error PHP: ' . $code . ').',
+            };
         } else {
             $file = $_FILES['pdf_file'];
             $maxBytes = 10 * 1024 * 1024;
