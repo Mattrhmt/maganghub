@@ -77,26 +77,21 @@ try {
           </p>
         <?php endif; ?>
 
-        <div class="space-y-3">
-          <?php if (!$stage1ComingSoon && !empty($settings['stage1_rules_pdf'])): ?>
-            <a
-              href="doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
-            >
-              <span>Ketentuan Seleksi Portofolio &amp; Berkas</span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
-            </a>
-          <?php else: ?>
-            <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-              <span>Ketentuan Seleksi Portofolio &amp; Berkas</span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500"><?= $stage1ComingSoon ? 'Coming Soon' : 'Belum Tersedia' ?></span>
-            </div>
-          <?php endif; ?>
+        <?php if (!$stage1ComingSoon): ?>
+          <div class="space-y-3">
+            <?php if (!empty($settings['stage1_rules_pdf'])): ?>
+              <a
+                href="doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+              >
+                <span>Ketentuan Seleksi Portofolio &amp; Berkas</span>
+                <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
+              </a>
+            <?php endif; ?>
 
-          <?php if (!empty($settings['template_doc'])): ?>
-            <?php if (!$stage1ComingSoon): ?>
+            <?php if (!empty($settings['template_doc'])): ?>
               <a
                 href="doc.php?f=<?= rawurlencode((string)$settings['template_doc']) ?>"
                 class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
@@ -104,16 +99,9 @@ try {
                 <span>Unduh Template Dokumen</span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">DOC</span>
               </a>
-            <?php else: ?>
-              <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-                <span>Unduh Template Dokumen</span>
-                <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
-              </div>
             <?php endif; ?>
-          <?php endif; ?>
 
-          <?php if (!empty($settings['is_form_open'])): ?>
-            <?php if (!$stage1ComingSoon && !empty($settings['form_url'])): ?>
+            <?php if (!empty($settings['is_form_open']) && !empty($settings['form_url'])): ?>
               <a
                 href="<?= e($settings['form_url']) ?>"
                 target="_blank"
@@ -123,14 +111,9 @@ try {
                 <span>Formulir Submit Portofolio &amp; Berkas</span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Buka</span>
               </a>
-            <?php else: ?>
-              <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-                <span>Formulir Submit Portofolio &amp; Berkas</span>
-                <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500"><?= $stage1ComingSoon ? 'Coming Soon' : 'Belum Tersedia' ?></span>
-              </div>
             <?php endif; ?>
-          <?php endif; ?>
-        </div>
+          </div>
+        <?php endif; ?>
       </section>
 
       <!-- Bagian 2 — Seleksi Wawancara -->
@@ -142,26 +125,21 @@ try {
           </p>
         <?php endif; ?>
 
-        <div class="space-y-3">
-          <?php if (!$stage2ComingSoon && !empty($settings['stage2_info_pdf'])): ?>
-            <a
-              href="doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
-            >
-              <span>Informasi Seleksi Wawancara</span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
-            </a>
-          <?php else: ?>
-            <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-              <span>Informasi Seleksi Wawancara</span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500"><?= $stage2ComingSoon ? 'Coming Soon' : 'Belum Tersedia' ?></span>
-            </div>
-          <?php endif; ?>
+        <?php if (!$stage2ComingSoon): ?>
+          <div class="space-y-3">
+            <?php if (!empty($settings['stage2_info_pdf'])): ?>
+              <a
+                href="doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
+              >
+                <span>Informasi Seleksi Wawancara</span>
+                <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">PDF</span>
+              </a>
+            <?php endif; ?>
 
-          <?php if (!empty($settings['is_zoom_active']) && !empty($settings['zoom_url'])): ?>
-            <?php if (!$stage2ComingSoon): ?>
+            <?php if (!empty($settings['is_zoom_active']) && !empty($settings['zoom_url'])): ?>
               <a
                 href="<?= e($settings['zoom_url']) ?>"
                 target="_blank"
@@ -171,14 +149,9 @@ try {
                 <span>Zoom Wawancara</span>
                 <span class="shrink-0 whitespace-nowrap rounded-full bg-white/20 px-2.5 py-0.5 text-[11px] font-bold text-white">Masuk</span>
               </a>
-            <?php else: ?>
-              <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
-                <span>Zoom Wawancara</span>
-                <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Coming Soon</span>
-              </div>
             <?php endif; ?>
-          <?php endif; ?>
-        </div>
+          </div>
+        <?php endif; ?>
       </section>
     </div>
 
