@@ -100,7 +100,6 @@ function deleteFromGoogleDrive(string $webhookUrl, string $gdriveUrl): bool {
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_POSTREDIR      => 7,
         CURLOPT_TIMEOUT        => 25,
     ]);
     $response = curl_exec($ch);
@@ -324,15 +323,14 @@ $totalSubmissions = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchC
                     <td class="px-4 py-3.5 align-top text-slate-700"><?= e($sub['whatsapp']) ?></td>
                     <td class="px-4 py-3.5 align-top">
                       <div class="flex flex-wrap gap-2">
-                        <?php if (!empty($sub['file_path'])): ?>
-                          <a href="file.php?f=<?= rawurlencode((string)$sub['file_path']) ?>" target="_blank" class="rounded-lg bg-sky-50 px-3 py-1.5 text-xs font-semibold text-[#1D63B8] hover:bg-sky-100">
-                            PDF Server
-                          </a>
-                        <?php endif; ?>
                         <?php if (!empty($sub['gdrive_url'])): ?>
                           <a href="<?= e($sub['gdrive_url']) ?>" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-700 hover:bg-emerald-100">
-                            Google Drive
+                            Buka di Google Drive
                           </a>
+                        <?php else: ?>
+                          <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-medium text-slate-400">
+                            Belum di Drive
+                          </span>
                         <?php endif; ?>
                         <button
                           type="button"

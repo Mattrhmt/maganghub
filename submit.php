@@ -33,7 +33,6 @@ function uploadToGoogleDrive(string $webhookUrl, string $filePath, string $drive
         CURLOPT_HTTPHEADER     => ['Content-Type: application/json'],
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_FOLLOWLOCATION => true,
-        CURLOPT_POSTREDIR      => 7,
         CURLOPT_TIMEOUT        => 60,
     ]);
     $response = curl_exec($ch);
