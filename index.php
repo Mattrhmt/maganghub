@@ -13,10 +13,11 @@ try {
     $settings = [
         'header_title' => 'MagangHub BPS Kabupaten Barru',
         'header_subtitle' => 'Seleksi Formasi Asistensi Publisitas dan Kehumasan — BPS Kabupaten Barru',
-        'stage1_label' => 'Seleksi Portofolio & Berkas: 31 Juli - 3 Agustus 2026',
+        'stage1_label' => 'Seleksi Portofolio & Berkas: Coming Soon',
         'stage1_rules_pdf' => null,
+        'form_url' => '',
         'is_form_open' => 1,
-        'stage2_label' => 'Seleksi Wawancara: 4 Agustus 2026',
+        'stage2_label' => 'Seleksi Wawancara: Coming Soon',
         'stage2_info_pdf' => null,
         'zoom_url' => '',
         'is_zoom_active' => 0,
@@ -69,7 +70,7 @@ try {
       <!-- Bagian 1 — Seleksi Portofolio & Berkas -->
       <section class="mt-7">
         <p class="mb-3 text-center text-[11px] font-bold uppercase leading-relaxed tracking-wider text-slate-500 sm:text-xs">
-          <span class="mr-1">&#128197;</span><?= e($settings['stage1_label']) ?>
+          <?= e($settings['stage1_label']) ?>
         </p>
 
         <div class="space-y-3">
@@ -102,7 +103,7 @@ try {
           <?php else: ?>
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
               <span>Formulir Submit Portofolio &amp; Berkas</span>
-              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Ditutup</span>
+              <span class="shrink-0 whitespace-nowrap rounded-full bg-slate-200 px-2.5 py-0.5 text-[11px] text-slate-500">Belum Tersedia</span>
             </div>
           <?php endif; ?>
         </div>
@@ -111,7 +112,7 @@ try {
       <!-- Bagian 2 — Seleksi Wawancara -->
       <section class="mt-7">
         <p class="mb-3 text-center text-[11px] font-bold uppercase leading-relaxed tracking-wider text-slate-500 sm:text-xs">
-          <span class="mr-1">&#128197;</span><?= e($settings['stage2_label']) ?>
+          <?= e($settings['stage2_label']) ?>
         </p>
 
         <div class="space-y-3">
