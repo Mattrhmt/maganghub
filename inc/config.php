@@ -82,6 +82,10 @@ function ensureFormUrlColumn(PDO $pdo): void {
         if (!$col) {
             $pdo->exec('ALTER TABLE page_settings ADD COLUMN form_url TEXT DEFAULT NULL AFTER stage1_rules_pdf');
         }
+        $colDoc = $pdo->query("SHOW COLUMNS FROM page_settings LIKE 'template_doc'")->fetch();
+        if (!$colDoc) {
+            $pdo->exec('ALTER TABLE page_settings ADD COLUMN template_doc VARCHAR(255) DEFAULT NULL AFTER stage1_rules_pdf');
+        }
     } catch (Throwable $e) {
         // Ignore if table doesn't exist yet
     }

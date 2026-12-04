@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS `page_settings` (
   `stage1_label` VARCHAR(160) NOT NULL DEFAULT 'Seleksi Portofolio & Berkas: Coming Soon',
   `stage1_rules_content` TEXT NOT NULL,
   `stage1_rules_pdf` VARCHAR(255) DEFAULT NULL,
+  `template_doc` VARCHAR(255) DEFAULT NULL,
   `form_url` TEXT DEFAULT NULL,
   `is_form_open` TINYINT(1) NOT NULL DEFAULT 1,
   `stage2_label` VARCHAR(160) NOT NULL DEFAULT 'Seleksi Wawancara: Coming Soon',

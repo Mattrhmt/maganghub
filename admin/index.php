@@ -39,48 +39,70 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $flashOk = 'Pengaturan halaman publik berhasil diperbarui!';
         }
     } elseif ($action === 'upload_doc') {
+        ensureFormUrlColumn($pdo);
         $target = (string)($_POST['target'] ?? '');
-        if ($target !== 'stage1' && $target !== 'stage2') {
+        if ($target !== 'stage1' && $target !== 'stage2' && $target !== 'template') {
             $flashErr = 'Target dokumen tidak valid.';
         } elseif (empty($_FILES['pdf_file'])) {
             $flashErr = 'File tidak terkirim (kemungkinan ukuran melebihi batas post_max_size server).';
         } elseif ($_FILES['pdf_file']['error'] !== UPLOAD_ERR_OK) {
             $code = (int)$_FILES['pdf_file']['error'];
             $flashErr = match ($code) {
-                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file PDF melebihi batas upload server PHP (maks. 12 MB).',
-                UPLOAD_ERR_NO_FILE => 'Mohon pilih file PDF terlebih dahulu.',
+                UPLOAD_ERR_INI_SIZE, UPLOAD_ERR_FORM_SIZE => 'Ukuran file melebihi batas upload server PHP (maks. 12 MB).',
+                UPLOAD_ERR_NO_FILE => 'Mohon pilih file terlebih dahulu.',
                 default => 'Gagal menerima file upload (kode error PHP: ' . $code . ').',
             };
         } else {
             $file = $_FILES['pdf_file'];
             $maxBytes = 10 * 1024 * 1024;
             $origName = basename((string)$file['name']);
-            $fh = fopen($file['tmp_name'], 'rb');
-            $magic = $fh ? fread($fh, 5) : '';
-            if ($fh) {
-                fclose($fh);
-            }
+            $lowerName = strtolower($origName);
 
             if ((int)$file['size'] > $maxBytes) {
-                $flashErr = 'Ukuran file PDF maksimal 10 MB.';
-            } elseif (!str_ends_with(strtolower($origName), '.pdf') || $magic !== '%PDF-') {
-                $flashErr = 'File yang diunggah harus berupa PDF yang valid.';
-            } else {
-                $docsDir = dirname(__DIR__) . '/storage/docs';
-                if (!is_dir($docsDir)) {
-                    mkdir($docsDir, 0755, true);
-                }
-                $prefix = ($target === 'stage1') ? 'ketentuan-seleksi' : 'info-wawancara';
-                $savedName = $prefix . '-' . time() . '.pdf';
-                if (move_uploaded_file($file['tmp_name'], $docsDir . '/' . $savedName)) {
-                    $col = ($target === 'stage1') ? 'stage1_rules_pdf' : 'stage2_info_pdf';
-                    $stmt = $pdo->prepare("UPDATE page_settings SET {$col} = ? WHERE id = 1");
-                    $stmt->execute([$savedName]);
-                    $flashOk = ($target === 'stage1')
-                        ? 'Draf PDF Ketentuan Seleksi berhasil diunggah!'
-                        : 'Draf PDF Informasi Wawancara berhasil diunggah!';
+                $flashErr = 'Ukuran file maksimal 10 MB.';
+            } elseif ($target === 'template') {
+                $ext = str_ends_with($lowerName, '.docx') ? '.docx' : (str_ends_with($lowerName, '.doc') ? '.doc' : '');
+                if ($ext === '') {
+                    $flashErr = 'File template harus berformat .doc atau .docx.';
                 } else {
-                    $flashErr = 'Gagal menyimpan file PDF ke server.';
+                    $docsDir = dirname(__DIR__) . '/storage/docs';
+                    if (!is_dir($docsDir)) {
+                        mkdir($docsDir, 0755, true);
+                    }
+                    $savedName = 'template-dokumen-' . time() . $ext;
+                    if (move_uploaded_file($file['tmp_name'], $docsDir . '/' . $savedName)) {
+                        $stmt = $pdo->prepare('UPDATE page_settings SET template_doc = ? WHERE id = 1');
+                        $stmt->execute([$savedName]);
+                        $flashOk = 'Template Dokumen (' . strtoupper(ltrim($ext, '.')) . ') berhasil diunggah!';
+                    } else {
+                        $flashErr = 'Gagal menyimpan file template ke server.';
+                    }
+                }
+            } else {
+                $fh = fopen($file['tmp_name'], 'rb');
+                $magic = $fh ? fread($fh, 5) : '';
+                if ($fh) {
+                    fclose($fh);
+                }
+                if (!str_ends_with($lowerName, '.pdf') || $magic !== '%PDF-') {
+                    $flashErr = 'File yang diunggah harus berupa PDF yang valid.';
+                } else {
+                    $docsDir = dirname(__DIR__) . '/storage/docs';
+                    if (!is_dir($docsDir)) {
+                        mkdir($docsDir, 0755, true);
+                    }
+                    $prefix = ($target === 'stage1') ? 'ketentuan-seleksi' : 'info-wawancara';
+                    $savedName = $prefix . '-' . time() . '.pdf';
+                    if (move_uploaded_file($file['tmp_name'], $docsDir . '/' . $savedName)) {
+                        $col = ($target === 'stage1') ? 'stage1_rules_pdf' : 'stage2_info_pdf';
+                        $stmt = $pdo->prepare("UPDATE page_settings SET {$col} = ? WHERE id = 1");
+                        $stmt->execute([$savedName]);
+                        $flashOk = ($target === 'stage1')
+                            ? 'Draf PDF Ketentuan Seleksi berhasil diunggah!'
+                            : 'Draf PDF Informasi Wawancara berhasil diunggah!';
+                    } else {
+                        $flashErr = 'Gagal menyimpan file PDF ke server.';
+                    }
                 }
             }
         }
@@ -132,27 +154,50 @@ $settings = getPageSettings($pdo);
         <div class="rounded-xl border border-rose-200 bg-rose-50 px-4 py-3 text-sm font-medium text-rose-700"><?= e($flashErr) ?></div>
       <?php endif; ?>
 
-      <!-- Upload Draf PDF -->
-      <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      <!-- Upload Draf PDF & Template DOC -->
+      <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
         <form method="POST" enctype="multipart/form-data" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <input type="hidden" name="action" value="upload_doc" />
           <input type="hidden" name="target" value="stage1" />
-          <h2 class="text-sm font-bold text-[#1D63B8]">Draf PDF Ketentuan Seleksi (Maks. 10 MB)</h2>
+          <h2 class="text-sm font-bold text-[#1D63B8]">Draf PDF Ketentuan Seleksi</h2>
           <input type="file" name="pdf_file" accept="application/pdf,.pdf" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="submit" class="rounded-full bg-[#1D63B8] px-4 py-2 text-xs font-bold text-white hover:bg-[#17529b]">
-              Upload PDF Ketentuan
+              Upload PDF
             </button>
             <?php if (!empty($settings['stage1_rules_pdf'])): ?>
               <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
                 <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Lihat PDF Aktif (Tersimpan)
+                  Lihat PDF Aktif
                 </a>
               <?php else: ?>
-                <span class="text-xs font-semibold text-rose-600">File belum ada di server — silakan upload ulang</span>
+                <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
               <?php endif; ?>
             <?php else: ?>
-              <span class="text-xs text-slate-400">Belum ada PDF</span>
+              <span class="text-xs text-slate-400">Belum ada</span>
+            <?php endif; ?>
+          </div>
+        </form>
+
+        <form method="POST" enctype="multipart/form-data" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
+          <input type="hidden" name="action" value="upload_doc" />
+          <input type="hidden" name="target" value="template" />
+          <h2 class="text-sm font-bold text-emerald-700">Template Dokumen (DOC / DOCX)</h2>
+          <input type="file" name="pdf_file" accept=".doc,.docx,application/msword,application/vnd.openxmlformats-officedocument.wordprocessingml.document" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <button type="submit" class="rounded-full bg-emerald-600 px-4 py-2 text-xs font-bold text-white hover:bg-emerald-700">
+              Upload Template
+            </button>
+            <?php if (!empty($settings['template_doc'])): ?>
+              <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['template_doc']))): ?>
+                <a href="../doc.php?f=<?= rawurlencode((string)$settings['template_doc']) ?>" class="text-xs font-semibold text-emerald-700 hover:underline">
+                  Unduh Aktif
+                </a>
+              <?php else: ?>
+                <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
+              <?php endif; ?>
+            <?php else: ?>
+              <span class="text-xs text-slate-400">Belum ada</span>
             <?php endif; ?>
           </div>
         </form>
@@ -160,22 +205,22 @@ $settings = getPageSettings($pdo);
         <form method="POST" enctype="multipart/form-data" class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <input type="hidden" name="action" value="upload_doc" />
           <input type="hidden" name="target" value="stage2" />
-          <h2 class="text-sm font-bold text-amber-600">Draf PDF Informasi Wawancara (Maks. 10 MB)</h2>
+          <h2 class="text-sm font-bold text-amber-600">Draf PDF Informasi Wawancara</h2>
           <input type="file" name="pdf_file" accept="application/pdf,.pdf" required class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
           <div class="flex flex-wrap items-center justify-between gap-2">
             <button type="submit" class="rounded-full bg-amber-600 px-4 py-2 text-xs font-bold text-white hover:bg-amber-700">
-              Upload PDF Wawancara
+              Upload PDF
             </button>
             <?php if (!empty($settings['stage2_info_pdf'])): ?>
               <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
                 <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Lihat PDF Aktif (Tersimpan)
+                  Lihat PDF Aktif
                 </a>
               <?php else: ?>
-                <span class="text-xs font-semibold text-rose-600">File belum ada di server — silakan upload ulang</span>
+                <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
               <?php endif; ?>
             <?php else: ?>
-              <span class="text-xs text-slate-400">Belum ada PDF</span>
+              <span class="text-xs text-slate-400">Belum ada</span>
             <?php endif; ?>
           </div>
         </form>
