@@ -29,7 +29,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Login Panitia — MagangHub BPS Barru</title>
+  <title>Login — MagangHub BPS Barru</title>
   <link rel="icon" type="image/png" href="../public/Logo_BPS.png" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <img src="../public/Logo_BPS.png" alt="Logo BPS" class="h-full w-full object-contain" />
       </div>
       <h1 class="text-xl font-bold text-slate-900">Login</h1>
-      <p class="mt-1 text-xs text-slate-500">Dashboard Pengaturan &amp; Rekap MagangHub Kabupaten Barru</p>
+      <p class="mt-1 text-xs text-slate-500">Pengaturan Portal MagangHub BPS Kabupaten Barru</p>
     </div>
 
     <?php if ($error): ?>
