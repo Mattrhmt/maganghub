@@ -1,0 +1,127 @@
+<?php
+declare(strict_types=1);
+
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
+
+/**
+ * Simple .env loader (supports .env and .env.local without external libraries)
+ */
+function loadEnvFile(string $path): void {
+    if (!is_file($path)) {
+        return;
+    }
+    $lines = file($path, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+    if ($lines === false) {
+        return;
+    }
+    foreach ($lines as $line) {
+        $line = trim($line);
+        if ($line === '' || str_starts_with($line, '#')) {
+            continue;
+        }
+        $pos = strpos($line, '=');
+        if ($pos === false) {
+            continue;
+        }
+        $key = trim(substr($line, 0, $pos));
+        $val = trim(substr($line, $pos + 1));
+        if ((str_starts_with($val, '"') && str_ends_with($val, '"')) ||
+            (str_starts_with($val, "'") && str_ends_with($val, "'"))) {
+            $val = substr($val, 1, -1);
+        }
+        if ($key !== '' && getenv($key) === false) {
+            putenv("$key=$val");
+            $_ENV[$key] = $val;
+        }
+    }
+}
+
+$rootDir = dirname(__DIR__);
+loadEnvFile($rootDir . '/.env');
+loadEnvFile($rootDir . '/.env.local');
+
+function envVal(string $key, string $default = ''): string {
+    $val = getenv($key);
+    return ($val === false) ? $default : (string)$val;
+}
+
+function getDb(): PDO {
+    static $pdo = null;
+    if ($pdo instanceof PDO) {
+        return $pdo;
+    }
+    $host = envVal('DB_HOST', '127.0.0.1');
+    $port = envVal('DB_PORT', '3306');
+    $name = envVal('DB_NAME', 'maganghub_bps_barru');
+    $user = envVal('DB_USER', 'root');
+    $pass = envVal('DB_PASSWORD', '');
+
+    $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
+    $pdo = new PDO($dsn, $user, $pass, [
+        PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+        PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+        PDO::ATTR_EMULATE_PREPARES => false,
+    ]);
+    return $pdo;
+}
+
+function e(?string $str): string {
+    return htmlspecialchars((string)$str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+}
+
+function getPageSettings(PDO $pdo): array {
+    $stmt = $pdo->query('SELECT * FROM page_settings WHERE id = 1 LIMIT 1');
+    $row = $stmt->fetch();
+    if (!$row) {
+        return [
+            'id' => 1,
+            'header_title' => 'MagangHub BPS Kabupaten Barru',
+            'header_subtitle' => 'Seleksi Formasi Asistensi Publisitas dan Kehumasan — BPS Kabupaten Barru',
+            'stage1_label' => 'Seleksi Portofolio & Berkas: 31 Juli - 3 Agustus 2026',
+            'stage1_rules_pdf' => null,
+            'is_form_open' => 1,
+            'stage2_label' => 'Seleksi Wawancara: 4 Agustus 2026',
+            'stage2_info_pdf' => null,
+            'zoom_url' => 'https://zoom.us',
+            'is_zoom_active' => 0,
+            'contact_info' => 'Narahubung Panitia: WA 0812-3456-7890 | bps7311@bps.go.id',
+        ];
+    }
+    return $row;
+}
+
+function getPrimaryPosition(PDO $pdo): array {
+    $stmt = $pdo->query('SELECT id, name, quota FROM positions ORDER BY sort_order ASC, id ASC LIMIT 1');
+    $row = $stmt->fetch();
+    return $row ?: [
+        'id' => 1,
+        'name' => 'Asistensi Publisitas dan Kehumasan',
+        'quota' => 1,
+    ];
+}
+
+function isAdminLoggedIn(): bool {
+    return !empty($_SESSION['maganghub_admin']);
+}
+
+function requireAdmin(): void {
+    if (!isAdminLoggedIn()) {
+        header('Location: login.php');
+        exit;
+    }
+}
+
+function generateUuidV4(): string {
+    $data = random_bytes(16);
+    $data[6] = chr((ord($data[6]) & 0x0f) | 0x40);
+    $data[8] = chr((ord($data[8]) & 0x3f) | 0x80);
+    return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+}
+
+function generateReceiptCode(): string {
+    $year = date('Y');
+    $rand = strtoupper(bin2hex(random_bytes(3)));
+    return "MGH-{$year}-{$rand}";
+}

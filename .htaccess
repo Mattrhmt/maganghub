@@ -1,0 +1,10 @@
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "^(\.env|\.env\..*|\.gitignore|README\.md|schema\.sql)$">
+  Require all denied
+</FilesMatch>
+
+# Protect inc/ and database/ directories
+RewriteEngine On
+RewriteRule ^(inc|database|storage)/ - [F,L]
