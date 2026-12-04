@@ -79,7 +79,7 @@ try {
         <div class="space-y-3">
           <?php if (!empty($settings['stage1_rules_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
             <a
-              href="doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
+              href="dokumen/<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
               target="_blank"
               rel="noopener noreferrer"
               class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"
@@ -124,7 +124,7 @@ try {
         <div class="space-y-3">
           <?php if (!empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
             <a
-              href="doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
+              href="dokumen/<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
               target="_blank"
               rel="noopener noreferrer"
               class="flex w-full items-center justify-between gap-3 rounded-full bg-[#1D63B8] px-5 py-3.5 text-left text-[13px] font-bold leading-snug text-white shadow-md transition hover:-translate-y-0.5 hover:bg-[#17529b] sm:px-6 sm:py-4 sm:text-sm"

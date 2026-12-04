@@ -8,3 +8,6 @@ Options -Indexes
 # Protect inc/ and database/ directories
 RewriteEngine On
 RewriteRule ^(inc|database|storage)/ - [F,L]
+
+# Clean URL for PDF documents so browser tab shows real PDF filename instead of doc.php
+RewriteRule ^dokumen/([^/]+\.pdf)$ doc.php?f=$1 [L,QSA]
