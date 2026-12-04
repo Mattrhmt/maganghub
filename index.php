@@ -124,35 +124,6 @@ $formState = getFormScheduleState($settings);
         </div>
       </section>
 
-      <!-- Panduan Alur Peserta (Timeline Ringkas) -->
-      <section class="mt-7 rounded-2xl border border-slate-200 bg-white/90 p-5 shadow-xs">
-        <p class="mb-4 text-center text-[11px] font-bold uppercase tracking-wider text-slate-500">
-          Panduan Alur Pengumpulan Portofolio
-        </p>
-        <ol class="relative ml-3 space-y-4 border-l-2 border-sky-100 pl-5">
-          <li class="relative">
-            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">1</span>
-            <p class="text-xs font-bold text-slate-800">Baca Draf Ketentuan</p>
-            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Klik tombol <b><?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio') ?></b> untuk membaca aturan seleksi.</p>
-          </li>
-          <li class="relative">
-            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">2</span>
-            <p class="text-xs font-bold text-slate-800">Unduh Format Portofolio</p>
-            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Klik tombol <b>Unduh Format Portofolio</b> yang ada di bagian bawah halaman ketentuan.</p>
-          </li>
-          <li class="relative">
-            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">3</span>
-            <p class="text-xs font-bold text-slate-800">Lengkapi &amp; Simpan sebagai PDF</p>
-            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Isi portofolio sesuai format lalu simpan dalam 1 file <b>PDF (maks. 20 MB)</b>.</p>
-          </li>
-          <li class="relative">
-            <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">4</span>
-            <p class="text-xs font-bold text-slate-800">Kembali &amp; Upload Portofolio</p>
-            <p class="mt-0.5 text-[11px] leading-relaxed text-slate-500">Kembali ke halaman ini, klik <b><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></b>, lalu unggah file PDF Anda sebelum batas waktu.</p>
-          </li>
-        </ol>
-      </section>
-
       <!-- Bagian 2 — Wawancara -->
       <section class="mt-7">
         <?php if (trim((string)$settings['stage2_label']) !== ''): ?>
