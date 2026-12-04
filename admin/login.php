@@ -66,7 +66,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     </form>
 
     <div class="mt-6 text-center">
-      <a href="../index.php" class="text-xs font-medium text-slate-500 hover:text-[#1D63B8]">&larr; Kembali ke Halaman Publik</a>
+      <a href="../index.php" class="inline-flex items-center gap-1.5 text-xs font-medium text-slate-500 transition hover:text-[#1D63B8]">
+        <svg class="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+        <span>Kembali ke Halaman Publik</span>
+      </a>
     </div>
   </div>
 </body>

@@ -40,8 +40,8 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
   <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/95 backdrop-blur">
     <div class="mx-auto flex max-w-3xl items-center justify-between gap-3 px-4 py-3">
       <div class="flex items-center gap-2.5 min-w-0">
-        <a href="index.php" aria-label="Kembali" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-slate-50 text-base font-bold text-slate-700 transition hover:bg-slate-100">
-          &larr;
+        <a href="index.php" aria-label="Kembali" class="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-700 shadow-xs transition hover:border-slate-300 hover:bg-slate-50">
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
         </a>
         <h1 class="truncate text-sm font-bold text-slate-900 sm:text-base"><?= e($title) ?></h1>
       </div>
@@ -60,6 +60,13 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
         Dokumen ketentuan belum tersedia.
       </div>
     <?php else: ?>
+      <div id="pdfLoader" class="flex flex-col items-center justify-center rounded-2xl border border-slate-200 bg-white py-20 shadow-xs">
+        <svg class="h-9 w-9 animate-spin text-[#1D63B8]" viewBox="0 0 24 24" fill="none">
+          <circle class="opacity-20" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="3"></circle>
+          <path class="opacity-90" fill="currentColor" d="M4 12a8 8 0 0 1 8-8v3a5 5 0 0 0-5 5H4z"></path>
+        </svg>
+        <p class="mt-3 text-xs font-semibold text-slate-500">Memuat dokumen...</p>
+      </div>
       <div id="pdfContainer" class="space-y-4"></div>
     <?php endif; ?>
   </main>
@@ -73,7 +80,7 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
           href="doc.php?f=<?= rawurlencode($templateFile) ?>&dl=1"
           class="flex w-full items-center justify-center gap-2 rounded-full bg-[#1D63B8] px-6 py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#17529b] sm:w-auto"
         >
-          <span>&#11015;</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
           <span>Unduh Format Portofolio</span>
         </a>
       <?php else: ?>
@@ -92,6 +99,7 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
     <script>
       (async function () {
         const url = 'doc.php?f=<?= rawurlencode($pdfFile) ?>';
+        const loader = document.getElementById('pdfLoader');
         const container = document.getElementById('pdfContainer');
 
         try {
@@ -99,6 +107,7 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
             'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
 
           const pdf = await pdfjsLib.getDocument(url).promise;
+          if (loader) loader.remove();
 
           for (let pageNum = 1; pageNum <= pdf.numPages; pageNum++) {
             const page = await pdf.getPage(pageNum);
@@ -114,6 +123,7 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
             await page.render({ canvasContext: ctx, viewport }).promise;
           }
         } catch (err) {
+          if (loader) loader.remove();
           container.innerHTML =
             '<div class="rounded-2xl border border-slate-200 bg-white p-6 text-center text-sm text-slate-600">Gagal memuat pratinjau. <a href="' + url + '" class="font-bold text-[#1D63B8] underline">Buka / Unduh PDF</a></div>';
         }

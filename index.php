@@ -217,7 +217,9 @@ $formState = getFormScheduleState($settings);
   <!-- Modal Formulir Submit Portofolio -->
   <div id="submitModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
     <div class="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
-      <button type="button" onclick="closeSubmitModal()" class="absolute right-4 top-4 rounded-full px-3 py-1 text-lg text-slate-400 hover:bg-slate-100 hover:text-slate-700">&times;</button>
+      <button type="button" onclick="closeSubmitModal()" aria-label="Tutup" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
 
       <div id="submitFormWrap">
         <h3 class="pr-8 text-lg font-bold text-slate-900"><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></h3>
@@ -253,7 +255,9 @@ $formState = getFormScheduleState($settings);
       </div>
 
       <div id="submitSuccessWrap" class="hidden py-4 text-center">
-        <div class="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-full bg-emerald-100 text-2xl text-emerald-600">&#10003;</div>
+        <div class="mx-auto mb-3.5 flex h-16 w-16 items-center justify-center rounded-full bg-emerald-100 text-emerald-600 ring-8 ring-emerald-50">
+          <svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        </div>
         <h3 class="text-xl font-bold text-slate-900">Portofolio Berhasil Dikirim!</h3>
         <p class="mt-2 text-sm text-slate-600">
           Terima kasih, <span id="receiptName" class="font-semibold text-slate-900"></span> (<span id="receiptUniv" class="text-slate-700"></span>). Berkas Anda telah diterima.
