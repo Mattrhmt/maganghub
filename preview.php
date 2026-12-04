@@ -45,11 +45,16 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
         </a>
         <h1 class="truncate text-sm font-bold text-slate-900 sm:text-base"><?= e($title) ?></h1>
       </div>
-      <?php if ($pdfExists): ?>
-        <a href="doc.php?f=<?= rawurlencode($pdfFile) ?>&dl=1" class="shrink-0 text-xs font-semibold text-[#1D63B8] hover:underline">
-          Unduh PDF
-        </a>
-      <?php endif; ?>
+      <div class="flex shrink-0 items-center gap-2">
+        <button type="button" onclick="openGuideModal()" aria-label="Panduan Alur" class="flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white text-xs font-bold text-slate-600 transition hover:bg-slate-50" title="Panduan Alur">
+          ?
+        </button>
+        <?php if ($pdfExists): ?>
+          <a href="doc.php?f=<?= rawurlencode($pdfFile) ?>&dl=1" class="text-xs font-semibold text-[#1D63B8] hover:underline">
+            Unduh PDF
+          </a>
+        <?php endif; ?>
+      </div>
     </div>
   </header>
 
@@ -93,6 +98,58 @@ $templateBtnLabel = (string)($settings['btn_template_doc'] ?? 'Unduh Format / Te
       <?php endif; ?>
     </div>
   </div>
+
+  <!-- Modal Panduan Alur (Muncul Otomatis Saat Dibuka) -->
+  <div id="guideModal" class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm">
+    <div class="relative max-h-[90vh] w-full max-w-md overflow-y-auto rounded-3xl border border-slate-200 bg-white p-6 text-slate-900 shadow-2xl">
+      <button type="button" onclick="closeGuideModal()" aria-label="Tutup" class="absolute right-4 top-4 flex h-8 w-8 items-center justify-center rounded-full text-slate-400 transition hover:bg-slate-100 hover:text-slate-700">
+        <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+
+      <p class="text-[11px] font-bold uppercase tracking-wider text-[#1D63B8]">Panduan Peserta</p>
+      <h2 class="mt-1 pr-6 text-lg font-extrabold text-slate-900">Alur Pengumpulan Portofolio</h2>
+
+      <ol class="relative ml-3 mt-5 space-y-4 border-l-2 border-sky-100 pl-5">
+        <li class="relative">
+          <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">1</span>
+          <p class="text-xs font-bold text-slate-800">Baca Draf Ketentuan</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">Pelajari seluruh syarat &amp; ketentuan portofolio pada halaman ini.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">2</span>
+          <p class="text-xs font-bold text-slate-800">Unduh Format Portofolio</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">Klik tombol <b>Unduh Format Portofolio</b> yang selalu tersedia di bagian bawah layar.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">3</span>
+          <p class="text-xs font-bold text-slate-800">Lengkapi &amp; Simpan sebagai PDF</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">Susun portofolio sesuai format lalu simpan dalam 1 file <b>PDF (maks. 20 MB)</b>.</p>
+        </li>
+        <li class="relative">
+          <span class="absolute -left-[29px] top-0 flex h-5 w-5 items-center justify-center rounded-full bg-[#1D63B8] text-[10px] font-bold text-white">4</span>
+          <p class="text-xs font-bold text-slate-800">Kembali &amp; Upload Portofolio</p>
+          <p class="mt-0.5 text-xs leading-relaxed text-slate-500">Kembali ke halaman depan lalu klik <b><?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio') ?></b> untuk mengunggah berkas Anda.</p>
+        </li>
+      </ol>
+
+      <button type="button" onclick="closeGuideModal()" class="mt-6 w-full rounded-full bg-[#1D63B8] py-3 text-sm font-bold text-white shadow-md transition hover:bg-[#17529b]">
+        Saya Paham, Lihat Ketentuan
+      </button>
+    </div>
+  </div>
+
+  <script>
+    function openGuideModal() {
+      const m = document.getElementById('guideModal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+    }
+    function closeGuideModal() {
+      const m = document.getElementById('guideModal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+  </script>
 
   <?php if ($pdfExists): ?>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
