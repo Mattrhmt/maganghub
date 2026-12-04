@@ -77,7 +77,7 @@ try {
         <?php endif; ?>
 
         <div class="space-y-3">
-          <?php if ((!isset($settings['show_stage1_rules']) || !empty($settings['show_stage1_rules'])) && !empty($settings['stage1_rules_pdf'])): ?>
+          <?php if (!empty($settings['stage1_rules_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
             <a
               href="doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
               target="_blank"
@@ -94,7 +94,7 @@ try {
             </div>
           <?php endif; ?>
 
-          <?php if (!empty($settings['is_form_open']) && !empty($settings['form_url'])): ?>
+          <?php if (trim((string)($settings['form_url'] ?? '')) !== ''): ?>
             <a
               href="<?= e($settings['form_url']) ?>"
               target="_blank"
@@ -122,7 +122,7 @@ try {
         <?php endif; ?>
 
         <div class="space-y-3">
-          <?php if ((!isset($settings['show_stage2_info']) || !empty($settings['show_stage2_info'])) && !empty($settings['stage2_info_pdf'])): ?>
+          <?php if (!empty($settings['stage2_info_pdf']) && is_file(__DIR__ . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
             <a
               href="doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
               target="_blank"
@@ -139,7 +139,7 @@ try {
             </div>
           <?php endif; ?>
 
-          <?php if (!empty($settings['is_zoom_active']) && !empty($settings['zoom_url'])): ?>
+          <?php if (trim((string)($settings['zoom_url'] ?? '')) !== ''): ?>
             <a
               href="<?= e($settings['zoom_url']) ?>"
               target="_blank"

@@ -60,18 +60,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $headerSubtitle = trim((string)($_POST['header_subtitle'] ?? ''));
         $stage1Label = trim((string)($_POST['stage1_label'] ?? ''));
         $formUrl = trim((string)($_POST['form_url'] ?? ''));
-        $isFormOpen = empty($_POST['cs_form_submit']) ? 1 : 0;
+        $isFormOpen = $formUrl !== '' ? 1 : 0;
         $stage2Label = trim((string)($_POST['stage2_label'] ?? ''));
         $zoomUrl = trim((string)($_POST['zoom_url'] ?? ''));
-        $isZoomActive = empty($_POST['cs_zoom']) ? 1 : 0;
+        $isZoomActive = $zoomUrl !== '' ? 1 : 0;
         $contactInfo = trim((string)($_POST['contact_info'] ?? ''));
         $btnStage1Rules = trim((string)($_POST['btn_stage1_rules'] ?? '')) ?: 'Ketentuan Seleksi Portofolio & Berkas';
         $btnFormSubmit = trim((string)($_POST['btn_form_submit'] ?? '')) ?: 'Formulir Submit Portofolio & Berkas';
         $btnStage2Info = trim((string)($_POST['btn_stage2_info'] ?? '')) ?: 'Informasi Seleksi Wawancara';
         $btnZoom = trim((string)($_POST['btn_zoom'] ?? '')) ?: 'Zoom Wawancara';
-        $showStage1Rules = empty($_POST['cs_stage1_rules']) ? 1 : 0;
+        $showStage1Rules = 1;
         $showFormSubmit = 1;
-        $showStage2Info = empty($_POST['cs_stage2_info']) ? 1 : 0;
+        $showStage2Info = 1;
         $showZoom = 1;
 
         if ($headerTitle === '') {
@@ -199,13 +199,7 @@ $settings = getPageSettings($pdo);
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <!-- Button 1 Portofolio (PDF) -->
           <div class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">Button 1 — PDF Portofolio</span>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-amber-700">
-                <input type="checkbox" name="cs_stage1_rules" value="1" <?= isset($settings['show_stage1_rules']) && empty($settings['show_stage1_rules']) ? 'checked' : '' ?> class="h-4 w-4 accent-amber-600" />
-                Coming Soon
-              </label>
-            </div>
+            <span class="block text-xs font-bold text-slate-700">Button 1 — PDF Portofolio</span>
             <input type="text" name="btn_stage1_rules" value="<?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?>" placeholder="Nama tombol" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             <input type="file" name="pdf_stage1" accept="application/pdf,.pdf" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
             <div class="flex items-center justify-between text-xs">
@@ -213,23 +207,17 @@ $settings = getPageSettings($pdo);
                 <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="font-semibold text-emerald-700 hover:underline">Lihat PDF Aktif</a>
                 <button type="submit" form="delStage1" onclick="return confirm('Hapus draf PDF Portofolio?')" class="font-semibold text-rose-600 hover:underline">Hapus PDF</button>
               <?php else: ?>
-                <span class="text-slate-400">Belum ada PDF (otomatis Coming Soon)</span>
+                <span class="text-slate-400">Kosong &rarr; otomatis Coming Soon</span>
               <?php endif; ?>
             </div>
           </div>
 
           <!-- Button 2 Portofolio (Link) -->
           <div class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">Button 2 — Link Portofolio</span>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-amber-700">
-                <input type="checkbox" name="cs_form_submit" value="1" <?= empty($settings['is_form_open']) ? 'checked' : '' ?> class="h-4 w-4 accent-amber-600" />
-                Coming Soon
-              </label>
-            </div>
+            <span class="block text-xs font-bold text-slate-700">Button 2 — Link Portofolio</span>
             <input type="text" name="btn_form_submit" value="<?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio & Berkas') ?>" placeholder="Nama tombol" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             <input type="url" name="form_url" value="<?= e($settings['form_url'] ?? '') ?>" placeholder="https://drive.google.com/..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
-            <p class="text-[11px] text-slate-400">Otomatis <b>Coming Soon</b> jika link kosong atau dicentang.</p>
+            <p class="text-[11px] text-slate-400">Kosongkan URL untuk otomatis <b>Coming Soon</b>.</p>
           </div>
         </div>
       </section>
@@ -244,13 +232,7 @@ $settings = getPageSettings($pdo);
         <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
           <!-- Button 1 Wawancara (PDF) -->
           <div class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">Button 1 — PDF Wawancara</span>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-amber-700">
-                <input type="checkbox" name="cs_stage2_info" value="1" <?= isset($settings['show_stage2_info']) && empty($settings['show_stage2_info']) ? 'checked' : '' ?> class="h-4 w-4 accent-amber-600" />
-                Coming Soon
-              </label>
-            </div>
+            <span class="block text-xs font-bold text-slate-700">Button 1 — PDF Wawancara</span>
             <input type="text" name="btn_stage2_info" value="<?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?>" placeholder="Nama tombol" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             <input type="file" name="pdf_stage2" accept="application/pdf,.pdf" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs" />
             <div class="flex items-center justify-between text-xs">
@@ -258,23 +240,17 @@ $settings = getPageSettings($pdo);
                 <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="font-semibold text-emerald-700 hover:underline">Lihat PDF Aktif</a>
                 <button type="submit" form="delStage2" onclick="return confirm('Hapus draf PDF Wawancara?')" class="font-semibold text-rose-600 hover:underline">Hapus PDF</button>
               <?php else: ?>
-                <span class="text-slate-400">Belum ada PDF (otomatis Coming Soon)</span>
+                <span class="text-slate-400">Kosong &rarr; otomatis Coming Soon</span>
               <?php endif; ?>
             </div>
           </div>
 
           <!-- Button 2 Wawancara (Link Zoom) -->
           <div class="space-y-3 rounded-xl border border-slate-200 bg-slate-50 p-4">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-slate-700">Button 2 — Link Wawancara</span>
-              <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-amber-700">
-                <input type="checkbox" name="cs_zoom" value="1" <?= empty($settings['is_zoom_active']) ? 'checked' : '' ?> class="h-4 w-4 accent-amber-600" />
-                Coming Soon
-              </label>
-            </div>
+            <span class="block text-xs font-bold text-slate-700">Button 2 — Link Wawancara</span>
             <input type="text" name="btn_zoom" value="<?= e($settings['btn_zoom'] ?? 'Zoom Wawancara') ?>" placeholder="Nama tombol" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             <input type="url" name="zoom_url" value="<?= e($settings['zoom_url']) ?>" placeholder="https://zoom.us/j/..." class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
-            <p class="text-[11px] text-slate-400">Otomatis <b>Coming Soon</b> jika link kosong atau dicentang.</p>
+            <p class="text-[11px] text-slate-400">Kosongkan URL untuk otomatis <b>Coming Soon</b>.</p>
           </div>
         </div>
       </section>
