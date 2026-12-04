@@ -23,10 +23,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $isZoomActive = !empty($_POST['is_zoom_active']) ? 1 : 0;
         $contactInfo = trim((string)($_POST['contact_info'] ?? ''));
         $btnStage1Rules = trim((string)($_POST['btn_stage1_rules'] ?? '')) ?: 'Ketentuan Seleksi Portofolio & Berkas';
-        $btnTemplateDoc = trim((string)($_POST['btn_template_doc'] ?? '')) ?: 'Unduh Template Dokumen';
         $btnFormSubmit = trim((string)($_POST['btn_form_submit'] ?? '')) ?: 'Formulir Submit Portofolio & Berkas';
         $btnStage2Info = trim((string)($_POST['btn_stage2_info'] ?? '')) ?: 'Informasi Seleksi Wawancara';
         $btnZoom = trim((string)($_POST['btn_zoom'] ?? '')) ?: 'Zoom Wawancara';
+        $showStage1Rules = !empty($_POST['show_stage1_rules']) ? 1 : 0;
+        $showStage2Info = !empty($_POST['show_stage2_info']) ? 1 : 0;
 
         if ($headerTitle === '') {
             $flashErr = 'Judul utama wajib diisi.';
@@ -35,15 +36,33 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 'UPDATE page_settings
                  SET header_title = ?, header_subtitle = ?, stage1_label = ?, form_url = ?, is_form_open = ?,
                      stage2_label = ?, zoom_url = ?, is_zoom_active = ?, contact_info = ?,
-                     btn_stage1_rules = ?, btn_template_doc = ?, btn_form_submit = ?, btn_stage2_info = ?, btn_zoom = ?
+                     btn_stage1_rules = ?, btn_form_submit = ?, btn_stage2_info = ?, btn_zoom = ?,
+                     show_stage1_rules = ?, show_stage2_info = ?
                  WHERE id = 1'
             );
             $stmt->execute([
                 $headerTitle, $headerSubtitle, $stage1Label, $formUrl, $isFormOpen,
                 $stage2Label, $zoomUrl, $isZoomActive, $contactInfo,
-                $btnStage1Rules, $btnTemplateDoc, $btnFormSubmit, $btnStage2Info, $btnZoom,
+                $btnStage1Rules, $btnFormSubmit, $btnStage2Info, $btnZoom,
+                $showStage1Rules, $showStage2Info,
             ]);
             $flashOk = 'Pengaturan halaman publik berhasil diperbarui!';
+        }
+    } elseif ($action === 'delete_doc') {
+        $target = (string)($_POST['target'] ?? '');
+        if ($target === 'stage1' || $target === 'stage2') {
+            $col = ($target === 'stage1') ? 'stage1_rules_pdf' : 'stage2_info_pdf';
+            $cur = getPageSettings($pdo);
+            if (!empty($cur[$col])) {
+                $oldPath = dirname(__DIR__) . '/storage/docs/' . basename((string)$cur[$col]);
+                if (is_file($oldPath)) {
+                    @unlink($oldPath);
+                }
+            }
+            $pdo->exec("UPDATE page_settings SET {$col} = NULL WHERE id = 1");
+            $flashOk = ($target === 'stage1')
+                ? 'Draf PDF Ketentuan Seleksi berhasil dihapus.'
+                : 'Draf PDF Informasi Wawancara berhasil dihapus.';
         }
     } elseif ($action === 'upload_doc') {
         ensureFormUrlColumn($pdo);
@@ -173,13 +192,18 @@ $settings = getPageSettings($pdo);
               Upload PDF
             </button>
             <?php if (!empty($settings['stage1_rules_pdf'])): ?>
-              <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
-                <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Lihat PDF Aktif
-                </a>
-              <?php else: ?>
-                <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
-              <?php endif; ?>
+              <div class="flex items-center gap-3">
+                <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage1_rules_pdf']))): ?>
+                  <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
+                    Lihat PDF Aktif
+                  </a>
+                <?php else: ?>
+                  <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
+                <?php endif; ?>
+                <button type="submit" form="delStage1" onclick="return confirm('Hapus draf PDF Ketentuan Seleksi?')" class="text-xs font-semibold text-rose-600 hover:underline">
+                  Hapus
+                </button>
+              </div>
             <?php else: ?>
               <span class="text-xs text-slate-400">Belum ada</span>
             <?php endif; ?>
@@ -196,19 +220,26 @@ $settings = getPageSettings($pdo);
               Upload PDF
             </button>
             <?php if (!empty($settings['stage2_info_pdf'])): ?>
-              <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
-                <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
-                  Lihat PDF Aktif
-                </a>
-              <?php else: ?>
-                <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
-              <?php endif; ?>
+              <div class="flex items-center gap-3">
+                <?php if (is_file(dirname(__DIR__) . '/storage/docs/' . basename((string)$settings['stage2_info_pdf']))): ?>
+                  <a href="../doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>" target="_blank" class="text-xs font-semibold text-emerald-700 hover:underline">
+                    Lihat PDF Aktif
+                  </a>
+                <?php else: ?>
+                  <span class="text-xs font-semibold text-rose-600">Upload ulang</span>
+                <?php endif; ?>
+                <button type="submit" form="delStage2" onclick="return confirm('Hapus draf PDF Informasi Wawancara?')" class="text-xs font-semibold text-rose-600 hover:underline">
+                  Hapus
+                </button>
+              </div>
             <?php else: ?>
               <span class="text-xs text-slate-400">Belum ada</span>
             <?php endif; ?>
           </div>
         </form>
       </div>
+      <form id="delStage1" method="POST" class="hidden"><input type="hidden" name="action" value="delete_doc" /><input type="hidden" name="target" value="stage1" /></form>
+      <form id="delStage2" method="POST" class="hidden"><input type="hidden" name="action" value="delete_doc" /><input type="hidden" name="target" value="stage2" /></form>
 
       <!-- Pengaturan Teks, Link & Toggle -->
       <form method="POST" class="space-y-4">
@@ -253,36 +284,49 @@ $settings = getPageSettings($pdo);
         </div>
 
         <div class="space-y-3 rounded-2xl border border-slate-200 bg-slate-50 p-4">
-          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Custom Nama Tombol</h3>
-          <div class="grid grid-cols-1 gap-3 md:grid-cols-2">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-600">Custom Nama &amp; Tampilkan Tombol</h3>
+          <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
-              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol PDF Ketentuan</label>
+              <div class="mb-1 flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-700">Tombol PDF Ketentuan</label>
+                <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1D63B8]">
+                  <input type="checkbox" name="show_stage1_rules" value="1" <?= !isset($settings['show_stage1_rules']) || !empty($settings['show_stage1_rules']) ? 'checked' : '' ?> class="h-4 w-4 accent-[#1D63B8]" />
+                  Tampilkan
+                </label>
+              </div>
               <input type="text" name="btn_stage1_rules" value="<?= e($settings['btn_stage1_rules'] ?? 'Ketentuan Seleksi Portofolio & Berkas') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Formulir Submit</label>
+              <div class="mb-1 flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-700">Tombol Formulir Submit</label>
+                <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1D63B8]">
+                  <input type="checkbox" name="is_form_open" value="1" <?= !empty($settings['is_form_open']) ? 'checked' : '' ?> class="h-4 w-4 accent-[#1D63B8]" />
+                  Tampilkan
+                </label>
+              </div>
               <input type="text" name="btn_form_submit" value="<?= e($settings['btn_form_submit'] ?? 'Formulir Submit Portofolio & Berkas') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol PDF Wawancara</label>
+              <div class="mb-1 flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-700">Tombol PDF Wawancara</label>
+                <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1D63B8]">
+                  <input type="checkbox" name="show_stage2_info" value="1" <?= !isset($settings['show_stage2_info']) || !empty($settings['show_stage2_info']) ? 'checked' : '' ?> class="h-4 w-4 accent-[#1D63B8]" />
+                  Tampilkan
+                </label>
+              </div>
               <input type="text" name="btn_stage2_info" value="<?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             </div>
             <div>
-              <label class="mb-1 block text-xs font-semibold text-slate-700">Tombol Zoom Wawancara</label>
+              <div class="mb-1 flex items-center justify-between">
+                <label class="text-xs font-semibold text-slate-700">Tombol Zoom Wawancara</label>
+                <label class="inline-flex cursor-pointer items-center gap-1.5 text-xs font-semibold text-[#1D63B8]">
+                  <input type="checkbox" name="is_zoom_active" value="1" <?= !empty($settings['is_zoom_active']) ? 'checked' : '' ?> class="h-4 w-4 accent-[#1D63B8]" />
+                  Tampilkan
+                </label>
+              </div>
               <input type="text" name="btn_zoom" value="<?= e($settings['btn_zoom'] ?? 'Zoom Wawancara') ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3 py-2 text-sm" />
             </div>
           </div>
-        </div>
-
-        <div class="flex flex-wrap gap-6 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
-          <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
-            <input type="checkbox" name="is_form_open" value="1" <?= !empty($settings['is_form_open']) ? 'checked' : '' ?> class="h-4 w-4 accent-[#1D63B8]" />
-            Aktifkan Tombol Formulir Submit
-          </label>
-          <label class="inline-flex cursor-pointer items-center gap-2 text-xs font-semibold text-slate-700">
-            <input type="checkbox" name="is_zoom_active" value="1" <?= !empty($settings['is_zoom_active']) ? 'checked' : '' ?> class="h-4 w-4 accent-[#1D63B8]" />
-            Aktifkan Tombol Zoom Wawancara
-          </label>
         </div>
 
         <div class="flex justify-end">

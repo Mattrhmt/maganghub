@@ -79,7 +79,7 @@ try {
 
         <?php if (!$stage1ComingSoon): ?>
           <div class="space-y-3">
-            <?php if (!empty($settings['stage1_rules_pdf'])): ?>
+            <?php if ((!isset($settings['show_stage1_rules']) || !empty($settings['show_stage1_rules'])) && !empty($settings['stage1_rules_pdf'])): ?>
               <a
                 href="doc.php?f=<?= rawurlencode((string)$settings['stage1_rules_pdf']) ?>"
                 target="_blank"
@@ -117,7 +117,7 @@ try {
 
         <?php if (!$stage2ComingSoon): ?>
           <div class="space-y-3">
-            <?php if (!empty($settings['stage2_info_pdf'])): ?>
+            <?php if ((!isset($settings['show_stage2_info']) || !empty($settings['show_stage2_info'])) && !empty($settings['stage2_info_pdf'])): ?>
               <a
                 href="doc.php?f=<?= rawurlencode((string)$settings['stage2_info_pdf']) ?>"
                 target="_blank"
@@ -141,7 +141,7 @@ try {
               </a>
             <?php endif; ?>
           </div>
-        <?php else: ?>
+        <?php elseif (!isset($settings['show_stage2_info']) || !empty($settings['show_stage2_info'])): ?>
           <div class="space-y-3">
             <div class="flex w-full cursor-not-allowed items-center justify-between gap-3 rounded-full border border-slate-200 bg-slate-100 px-5 py-3.5 text-left text-[13px] font-semibold leading-snug text-slate-400 sm:px-6 sm:py-4 sm:text-sm">
               <span><?= e($settings['btn_stage2_info'] ?? 'Informasi Seleksi Wawancara') ?></span>
