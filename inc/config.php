@@ -52,10 +52,10 @@ function getDb(): PDO {
     if ($pdo instanceof PDO) {
         return $pdo;
     }
-    $host = envVal('DB_HOST', '127.0.0.1');
+    $host = envVal('DB_HOST', 'localhost');
     $port = envVal('DB_PORT', '3306');
-    $name = envVal('DB_NAME', 'maganghub_bps_barru');
-    $user = envVal('DB_USER', 'root');
+    $name = envVal('DB_NAME', envVal('DB_DATABASE', 'maganghub_bps_barru'));
+    $user = envVal('DB_USER', envVal('DB_USERNAME', 'root'));
     $pass = envVal('DB_PASSWORD', '');
 
     $dsn = "mysql:host={$host};port={$port};dbname={$name};charset=utf8mb4";
