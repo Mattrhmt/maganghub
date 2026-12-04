@@ -20,6 +20,7 @@ CREATE TABLE IF NOT EXISTS `page_settings` (
   `stage1_label` VARCHAR(160) NOT NULL DEFAULT 'Seleksi Portofolio & Berkas: 31 Juli - 3 Agustus 2026',
   `stage1_rules_content` TEXT NOT NULL,
   `stage1_rules_pdf` VARCHAR(255) DEFAULT NULL,
+  `form_url` TEXT DEFAULT NULL,
   `is_form_open` TINYINT(1) NOT NULL DEFAULT 1,
   `stage2_label` VARCHAR(160) NOT NULL DEFAULT 'Seleksi Wawancara: 4 Agustus 2026',
   `stage2_info_content` TEXT NOT NULL,

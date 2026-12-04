@@ -71,16 +71,34 @@ function e(?string $str): string {
     return htmlspecialchars((string)$str, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
+function ensureFormUrlColumn(PDO $pdo): void {
+    static $checked = false;
+    if ($checked) {
+        return;
+    }
+    $checked = true;
+    try {
+        $col = $pdo->query("SHOW COLUMNS FROM page_settings LIKE 'form_url'")->fetch();
+        if (!$col) {
+            $pdo->exec('ALTER TABLE page_settings ADD COLUMN form_url TEXT DEFAULT NULL AFTER stage1_rules_pdf');
+        }
+    } catch (Throwable $e) {
+        // Ignore if table doesn't exist yet
+    }
+}
+
 function getPageSettings(PDO $pdo): array {
+    ensureFormUrlColumn($pdo);
     $stmt = $pdo->query('SELECT * FROM page_settings WHERE id = 1 LIMIT 1');
     $row = $stmt->fetch();
     if (!$row) {
         return [
             'id' => 1,
             'header_title' => 'MagangHub BPS Kabupaten Barru',
-            'header_subtitle' => 'Seleksi Formasi Asistensi Publisitas dan Kehumasan — BPS Kabupaten Barru',
+            'header_subtitle' => 'Seleksi Formasi Asistensi Publisitas dan Kehumasan - BPS Kabupaten Barru',
             'stage1_label' => 'Seleksi Portofolio & Berkas: 31 Juli - 3 Agustus 2026',
             'stage1_rules_pdf' => null,
+            'form_url' => '',
             'is_form_open' => 1,
             'stage2_label' => 'Seleksi Wawancara: 4 Agustus 2026',
             'stage2_info_pdf' => null,

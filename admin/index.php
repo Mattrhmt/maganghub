@@ -14,9 +14,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tab = 'cms';
 
     if ($action === 'save_settings') {
+        ensureFormUrlColumn($pdo);
         $headerTitle = trim((string)($_POST['header_title'] ?? ''));
         $headerSubtitle = trim((string)($_POST['header_subtitle'] ?? ''));
         $stage1Label = trim((string)($_POST['stage1_label'] ?? ''));
+        $formUrl = trim((string)($_POST['form_url'] ?? ''));
         $isFormOpen = !empty($_POST['is_form_open']) ? 1 : 0;
         $stage2Label = trim((string)($_POST['stage2_label'] ?? ''));
         $zoomUrl = trim((string)($_POST['zoom_url'] ?? ''));
@@ -28,12 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $stmt = $pdo->prepare(
                 'UPDATE page_settings
-                 SET header_title = ?, header_subtitle = ?, stage1_label = ?, is_form_open = ?,
+                 SET header_title = ?, header_subtitle = ?, stage1_label = ?, form_url = ?, is_form_open = ?,
                      stage2_label = ?, zoom_url = ?, is_zoom_active = ?, contact_info = ?
                  WHERE id = 1'
             );
             $stmt->execute([
-                $headerTitle, $headerSubtitle, $stage1Label, $isFormOpen,
+                $headerTitle, $headerSubtitle, $stage1Label, $formUrl, $isFormOpen,
                 $stage2Label, $zoomUrl, $isZoomActive, $contactInfo,
             ]);
             $flashOk = 'Pengaturan halaman publik berhasil diperbarui!';
@@ -306,13 +308,18 @@ $totalCount = (int)$pdo->query('SELECT COUNT(*) FROM submissions')->fetchColumn(
 
           <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
             <div>
+              <label class="mb-1 block text-xs font-semibold text-slate-700">URL Formulir Submit (Google Drive / Google Form)</label>
+              <input type="url" name="form_url" value="<?= e($settings['form_url'] ?? '') ?>" placeholder="https://drive.google.com/... atau https://forms.gle/..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
+            </div>
+            <div>
               <label class="mb-1 block text-xs font-semibold text-slate-700">URL Zoom / Google Meet Wawancara</label>
               <input type="url" name="zoom_url" value="<?= e($settings['zoom_url']) ?>" placeholder="https://zoom.us/j/..." class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
             </div>
-            <div>
-              <label class="mb-1 block text-xs font-semibold text-slate-700">Informasi Kontak Narahubung (Footer)</label>
-              <input type="text" name="contact_info" value="<?= e($settings['contact_info']) ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
-            </div>
+          </div>
+
+          <div>
+            <label class="mb-1 block text-xs font-semibold text-slate-700">Informasi Kontak Narahubung (Footer)</label>
+            <input type="text" name="contact_info" value="<?= e($settings['contact_info']) ?>" class="w-full rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 text-sm" />
           </div>
 
           <div class="flex flex-wrap gap-6 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3">
